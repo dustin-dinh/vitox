@@ -1,0 +1,19 @@
+# dữ liệu — chỉ giữ README
+data/raw/*
+!data/raw/README.md
+data/derived/*
+!data/derived/README.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# model lớn, bí mật
+*.bin
+*.pt
+*.pkl
+.env

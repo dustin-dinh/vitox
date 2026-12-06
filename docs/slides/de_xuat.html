@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đề xuất đồ án CS221 — Độc hại trá hình</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --bg: #F7F6F2; --ink: #1C1F26; --mute: #5F636C; --line: #DEDCD4;
+    --acc: #1F5F8B; --acc-soft: #E3EEF5; --tox: #B03A0B; --tox-soft: #FCE9DE; --ok: #2F7D4F; --ok-soft: #E2F1E7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 60px 84px 56px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: var(--bg); display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin-bottom: 14px; }
+  h1 { font-size: 42px; line-height: 1.18; margin: 0 0 12px; font-weight: 700; letter-spacing: -.01em; }
+  .sub { font-size: 21px; line-height: 1.45; color: var(--mute); margin: 0 0 30px; max-width: 1000px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .foot { position: absolute; left: 84px; right: 84px; bottom: 22px; font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; }
+  .tox { color: var(--tox); } .ok { color: var(--ok); } .acc { color: var(--acc); }
+  .hl { background: var(--tox-soft); color: var(--tox); padding: 0 6px; border-radius: 4px; }
+
+  /* title */
+  .title { background: var(--ink); color: #fff; justify-content: center; }
+  .title .kicker { color: #8CC3E6; }
+  .title h1 { font-size: 64px; margin-bottom: 18px; }
+  .title .sub { color: #B9BDC6; font-size: 25px; }
+  .title .foot { color: #8A8F99; }
+
+  /* grids */
+  .cols { display: grid; gap: 24px; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .card h2 { margin: 0 0 8px; font-size: 21px; }
+  .card p { margin: 0; font-size: 17px; line-height: 1.5; color: #3A3E47; }
+  .card .num { font-size: 14px; font-weight: 700; color: var(--acc); letter-spacing: .08em; margin-bottom: 8px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  th { text-align: left; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); border-bottom: 2px solid var(--ink); padding: 8px 12px; }
+  td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; letter-spacing: .04em; }
+  .t-deep { background: var(--acc); color: #fff; } .t-mid { background: var(--acc-soft); color: var(--acc); }
+  .t-light { background: #EEECE6; color: var(--mute); } .t-none { background: #fff; color: var(--mute); border: 1px dashed var(--mute); }
+
+  .variants { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .v { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+  .v .mono { font-size: 30px; font-weight: 700; }
+  .v .lab { font-size: 15px; color: var(--mute); margin-top: 4px; }
+  .v.caught { border-color: var(--ok); } .v.miss { border-color: var(--tox); border-width: 2px; }
+
+  .rq { display: grid; grid-template-columns: 90px 1fr; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .rq b { font-size: 30px; color: var(--acc); }
+  .rq span { font-size: 25px; line-height: 1.35; }
+
+  .phase { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .ph { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--acc); border-radius: 0; padding: 16px; }
+  .ph .n { font-size: 13px; font-weight: 700; color: var(--acc); letter-spacing: .08em; }
+  .ph h2 { margin: 6px 0 8px; font-size: 18px; line-height: 1.25; }
+  .ph ul { margin: 0; padding-left: 17px; font-size: 14.5px; line-height: 1.45; color: #3A3E47; }
+  .ph .out { margin-top: 10px; font-size: 13.5px; color: var(--ok); font-weight: 600; }
+
+  .big-q { font-size: 34px; line-height: 1.35; font-weight: 600; max-width: 1050px; }
+  ul.clean { margin: 0; padding-left: 22px; font-size: 19px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide title">
+  <div class="kicker">Đề xuất đồ án · CS221 Xử lý ngôn ngữ tự nhiên</div>
+  <h1>Độc hại trá hình</h1>
+  <p class="sub">Phát hiện bình luận độc hại tiếng Việt khi người viết cố tình né kiểm duyệt<br>bằng teencode, bỏ dấu, chèn ký tự.</p>
+  <div class="mono" style="font-size:30px;margin-top:26px;color:#fff">
+    đồ ngu &nbsp;→&nbsp; <span style="color:#F5A97F">đ.ồ n.g.u</span> &nbsp;·&nbsp; <span style="color:#F5A97F">do nguu</span> &nbsp;·&nbsp; <span style="color:#F5A97F">đ0 n g u</span>
+  </div>
+  <div class="foot"><span>Bản đề xuất để thống nhất ý tưởng trong nhóm · chưa có kết quả thực nghiệm</span><span>12/2026</span></div>
+</section>
+
+<!-- 2. Overview -->
+<section class="slide">
+  <div class="kicker">Toàn cảnh trên một trang</div>
+  <h1>Một vấn đề, ba cách phòng thủ, đo bằng số</h1>
+  <div class="body">
+    <div class="cols c4">
+      <div class="card"><div class="num">VẤN ĐỀ</div><h2>Bộ lọc bị né</h2><p>Người dùng viết biến thể để lọt qua bộ lọc từ khóa và cả mô hình học máy.</p></div>
+      <div class="card"><div class="num">NGHIÊN CỨU</div><h2>Đo và phòng thủ</h2><p>Mô hình tụt bao nhiêu khi bị né? Kỹ thuật nào kéo lại được?</p></div>
+      <div class="card"><div class="num">BÀI HỌC</div><h2>Đi sâu 2 chủ đề</h2><p><b>Mô hình ngôn ngữ</b> và <b>gán nhãn chuỗi</b>. Thêm vector và phân loại ở mức vừa.</p></div>
+      <div class="card"><div class="num">SẢN PHẨM</div><h2>Code + báo cáo + demo</h2><p>Thí nghiệm tái lập được, một trang demo nhỏ để trình bày.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Các slide sau đi lần lượt từng ô</span><span>2</span></div>
+</section>
+
+<!-- 3. Problem -->
+<section class="slide">
+  <div class="kicker">Vấn đề</div>
+  <h1>Đổi vài ký tự là lọt bộ lọc</h1>
+  <p class="sub">Cùng một ý xúc phạm, sáu cách viết. Bộ lọc từ khóa thường chỉ bắt được cách viết chuẩn.</p>
+  <div class="body">
+    <div class="variants">
+      <div class="v caught"><div class="mono">đồ ngu</div><div class="lab ok">✓ viết chuẩn: bị chặn</div></div>
+      <div class="v miss"><div class="mono">đ.ồ n.g.u</div><div class="lab tox">✗ chèn dấu chấm</div></div>
+      <div class="v miss"><div class="mono">do ngu</div><div class="lab tox">✗ bỏ dấu</div></div>
+      <div class="v miss"><div class="mono">đồ nguuuu</div><div class="lab tox">✗ lặp chữ</div></div>
+      <div class="v miss"><div class="mono">đ0 n g u</div><div class="lab tox">✗ thay số, tách chữ</div></div>
+      <div class="v miss"><div class="mono">dở ngư</div><div class="lab tox">✗ đổi dấu thanh</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ví dụ minh họa do nhóm tự viết, không phải số liệu đo được. Mức bị lọt thực tế sẽ đo ở thí nghiệm.</span><span>3</span></div>
+</section>
+
+<!-- 4. Why hard -->
+<section class="slide">
+  <div class="kicker">Vì sao khó</div>
+  <h1>Không thể chỉ "xóa dấu chấm rồi tra từ điển"</h1>
+  <div class="body">
+    <div class="cols c3">
+      <div class="card"><h2>Một chữ gõ, nhiều chữ gốc</h2><p><span class="mono">ko</span> có thể là <i>không</i>, <i>khô</i>, hay tên riêng. <span class="mono">ngu</span> không dấu có thể là <i>ngu</i>, <i>ngủ</i>, <i>ngư</i>. Phải nhìn ngữ cảnh mới biết.</p></div>
+      <div class="card"><h2>Biến thể liên tục mới</h2><p>Từ điển viết tay luôn chậm hơn người dùng. Cần mô hình tự suy ra cách viết mới từ cách viết đã gặp.</p></div>
+      <div class="card"><h2>Phải chỉ đúng chỗ</h2><p>Cần highlight đúng đoạn <span class="hl mono">đ.ồ n.g.u</span> trên văn bản gốc, không phải trên bản đã sửa, để người kiểm duyệt thấy bằng chứng.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Đây là chỗ các thuật toán đã học (LM, HMM, CRF, vector) phát huy tác dụng</span><span>4</span></div>
+</section>
+
+<!-- 5. RQ -->
+<section class="slide">
+  <div class="kicker">Câu hỏi nghiên cứu</div>
+  <h1>Ba câu hỏi đồ án phải trả lời bằng số</h1>
+  <div class="body">
+    <div class="rq"><b>RQ1</b><span>Khi bình luận bị viết biến thể, các mô hình phân loại tụt bao nhiêu điểm?</span></div>
+    <div class="rq"><b>RQ2</b><span>Cách phòng thủ nào gỡ lại được nhiều nhất: giải mã bằng LM + HMM, đặc trưng ký tự / FastText, hay kết hợp?</span></div>
+    <div class="rq" style="border:0"><b>RQ3</b><span>Kiểu né nào khó nhất, và vì sao?</span></div>
+  </div>
+  <div class="foot"><span>Kết quả âm (phòng thủ không giúp) vẫn được báo cáo đầy đủ</span><span>5</span></div>
+</section>
+
+<!-- 6. Core idea: noisy channel -->
+<section class="slide">
+  <div class="kicker">Ý tưởng cốt lõi</div>
+  <h1>Coi bình luận né kiểm duyệt là câu gốc đi qua "kênh nhiễu"</h1>
+  <p class="sub">Đoán lại câu gốc = tìm câu vừa hợp ngữ cảnh (LM), vừa dễ bị gõ thành thứ ta thấy (mô hình kênh).</p>
+  <div class="body">
+    <svg viewBox="0 0 1112 290" width="1112" height="290" font-family="Segoe UI, Arial">
+      <defs><marker id="ar" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#1C1F26"/></marker>
+            <marker id="arb" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#1F5F8B"/></marker></defs>
+      <rect x="0" y="40" width="270" height="110" rx="12" fill="#fff" stroke="#DEDCD4"/>
+      <text x="135" y="78" text-anchor="middle" font-size="15" fill="#6B6F78" font-weight="700" letter-spacing="1.5">CÂU GỐC (ẨN)</text>
+      <text x="135" y="120" text-anchor="middle" font-size="30" font-family="Consolas" font-weight="700">mày là đồ ngu</text>
+      <line x1="280" y1="95" x2="410" y2="95" stroke="#1C1F26" stroke-width="2.5" marker-end="url(#ar)"/>
+      <rect x="420" y="30" width="270" height="130" rx="65" fill="#FCE9DE" stroke="#C2410C" stroke-width="2"/>
+      <text x="555" y="85" text-anchor="middle" font-size="22" font-weight="700" fill="#C2410C">Kênh nhiễu</text>
+      <text x="555" y="114" text-anchor="middle" font-size="16" fill="#C2410C">người dùng cố tình né</text>
+      <line x1="700" y1="95" x2="830" y2="95" stroke="#1C1F26" stroke-width="2.5" marker-end="url(#ar)"/>
+      <rect x="840" y="40" width="270" height="110" rx="12" fill="#fff" stroke="#DEDCD4"/>
+      <text x="975" y="78" text-anchor="middle" font-size="15" fill="#6B6F78" font-weight="700" letter-spacing="1.5">THỨ TA THẤY</text>
+      <text x="975" y="120" text-anchor="middle" font-size="30" font-family="Consolas" font-weight="700" fill="#C2410C">m la đ.ồ n g u</text>
+      <path d="M975,160 C975,250 135,250 135,160" fill="none" stroke="#1F5F8B" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arb)"/>
+      <text x="555" y="280" text-anchor="middle" font-size="20" font-weight="700" fill="#1F5F8B">Viterbi giải ngược: argmax  P_LM(gốc) × P_kênh(thấy | gốc)</text>
+    </svg>
+  </div>
+  <div class="foot"><span>Mô hình kênh nhiễu sửa lỗi chính tả — Jurafsky &amp; Martin, <i>Speech and Language Processing</i> (giáo trình môn học)</span><span>6</span></div>
+</section>
+
+<!-- 7. Viterbi trellis -->
+<section class="slide">
+  <div class="kicker">Ý tưởng cốt lõi · minh họa</div>
+  <h1>HMM: chữ gốc là trạng thái ẩn, chữ gõ là quan sát</h1>
+  <p class="sub">Mỗi cột liệt kê các chữ gốc có thể có. Viterbi chọn đường đi có xác suất cao nhất qua cả câu.</p>
+  <div class="body">
+    <svg viewBox="0 0 1112 345" width="1112" height="345" font-family="Segoe UI, Arial">
+      <g font-size="15" font-weight="700" fill="#6B6F78" letter-spacing="1">
+        <text x="0" y="24">QUAN SÁT</text><text x="0" y="110">TRẠNG THÁI</text><text x="0" y="132">(chữ gốc)</text>
+      </g>
+      <g font-family="Consolas" font-size="24" font-weight="700" fill="#C2410C" text-anchor="middle">
+        <text x="250" y="26">m</text><text x="470" y="26">la</text><text x="690" y="26">đ.ồ</text><text x="910" y="26">n g u</text>
+      </g>
+      <g stroke="#DEDCD4" stroke-width="1.5">
+        <line x1="300" y1="80" x2="420" y2="80"/><line x1="300" y1="80" x2="420" y2="160"/><line x1="300" y1="160" x2="420" y2="80"/><line x1="300" y1="240" x2="420" y2="160"/>
+        <line x1="520" y1="80" x2="640" y2="160"/><line x1="520" y1="160" x2="640" y2="80"/><line x1="520" y1="80" x2="640" y2="240"/><line x1="520" y1="160" x2="640" y2="240"/>
+        <line x1="740" y1="80" x2="860" y2="160"/><line x1="740" y1="160" x2="860" y2="80"/><line x1="740" y1="240" x2="860" y2="240"/><line x1="740" y1="80" x2="860" y2="240"/>
+      </g>
+      <g stroke="#1F5F8B" stroke-width="5" fill="none">
+        <path d="M300,80 L420,80 M520,80 L640,80 M740,80 L860,80"/>
+      </g>
+      <g font-size="22" text-anchor="middle">
+        <rect x="200" y="58" width="100" height="44" rx="8" fill="#1F5F8B"/><text x="250" y="88" fill="#fff" font-weight="700">mày</text>
+        <rect x="200" y="138" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="250" y="168">mình</text>
+        <rect x="200" y="218" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="250" y="248">mẹ</text>
+        <rect x="420" y="58" width="100" height="44" rx="8" fill="#1F5F8B"/><text x="470" y="88" fill="#fff" font-weight="700">là</text>
+        <rect x="420" y="138" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="470" y="168">la</text>
+        <rect x="640" y="58" width="100" height="44" rx="8" fill="#1F5F8B"/><text x="690" y="88" fill="#fff" font-weight="700">đồ</text>
+        <rect x="640" y="138" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="690" y="168">đỗ</text>
+        <rect x="640" y="218" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="690" y="248">đô</text>
+        <rect x="860" y="58" width="100" height="44" rx="8" fill="#1F5F8B"/><text x="910" y="88" fill="#fff" font-weight="700">ngu</text>
+        <rect x="860" y="138" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="910" y="168">ngủ</text>
+        <rect x="860" y="218" width="100" height="44" rx="8" fill="#fff" stroke="#DEDCD4"/><text x="910" y="248">ngư</text>
+      </g>
+      <g font-size="17" fill="#3A3E47">
+        <text x="200" y="310">Chuyển trạng thái = N-gram LM: P(ngu | là đồ) cao hơn P(ngủ | là đồ)</text>
+        <text x="200" y="332" fill="#6B6F78">Phát xạ = mô hình kênh: P("n g u" | ngu) học từ các cặp gốc–biến thể</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>Ứng viên và đường đi chỉ để minh họa; báo cáo sẽ có trellis với xác suất học từ dữ liệu thật</span><span>7</span></div>
+</section>
+
+<!-- 8. Pipeline -->
+<section class="slide">
+  <div class="kicker">Hệ thống</div>
+  <h1>Luồng xử lý: giải mã → phân loại → chỉ ra bằng chứng</h1>
+  <div class="body">
+    <svg viewBox="0 0 1112 360" width="1112" height="360" font-family="Segoe UI, Arial">
+      <defs><marker id="a2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#1C1F26"/></marker></defs>
+      <g font-size="18" text-anchor="middle">
+        <rect x="0" y="130" width="170" height="90" rx="10" fill="#fff" stroke="#DEDCD4"/>
+        <text x="85" y="168" font-weight="700">Bình luận gốc</text><text x="85" y="194" font-family="Consolas" font-size="16" fill="#C2410C">m la đ.ồ n g u</text>
+
+        <rect x="230" y="20" width="230" height="100" rx="10" fill="#1F5F8B"/>
+        <text x="345" y="58" fill="#fff" font-weight="700">① Giải mã</text><text x="345" y="84" fill="#DCEAF4" font-size="15">N-gram LM + HMM/Viterbi</text><text x="345" y="104" fill="#DCEAF4" font-size="15">→ mày là đồ ngu</text>
+
+        <rect x="230" y="230" width="230" height="100" rx="10" fill="#E3EEF5" stroke="#1F5F8B"/>
+        <text x="345" y="268" fill="#1F5F8B" font-weight="700">① Hoặc: không giải mã</text><text x="345" y="294" fill="#1F5F8B" font-size="15">đặc trưng ký tự / FastText</text><text x="345" y="314" fill="#1F5F8B" font-size="15">tự chịu được biến thể</text>
+
+        <rect x="530" y="130" width="230" height="90" rx="10" fill="#fff" stroke="#1C1F26" stroke-width="2"/>
+        <text x="645" y="166" font-weight="700">② Phân loại</text><text x="645" y="192" font-size="15" fill="#3A3E47">NB · LR · FFNN</text>
+
+        <rect x="530" y="250" width="230" height="80" rx="10" fill="#fff" stroke="#1C1F26" stroke-width="2"/>
+        <text x="645" y="284" font-weight="700">③ Chỉ ra đoạn độc</text><text x="645" y="308" font-size="15" fill="#3A3E47">CRF trên văn bản gốc</text>
+
+        <rect x="830" y="150" width="282" height="150" rx="10" fill="#fff" stroke="#DEDCD4"/>
+        <text x="971" y="186" font-weight="700">Kết quả</text>
+        <text x="971" y="216" font-size="16">Nhãn: <tspan fill="#C2410C" font-weight="700">OFFENSIVE</tspan></text>
+        <text x="971" y="244" font-size="16">Bản giải mã: mày là đồ ngu</text>
+        <text x="971" y="272" font-size="16">Đoạn: <tspan font-family="Consolas" fill="#C2410C">"đ.ồ n g u"</tspan></text>
+      </g>
+      <g stroke="#1C1F26" stroke-width="2" fill="none" marker-end="url(#a2)">
+        <path d="M170,160 C200,160 200,70 222,70"/><path d="M170,190 C200,190 200,280 222,280"/>
+        <path d="M460,70 C500,70 500,160 522,160"/><path d="M460,280 C500,280 500,190 522,190"/>
+        <path d="M85,220 L85,350 L490,350 C512,350 512,300 522,300"/>
+        <path d="M760,175 L822,195"/><path d="M760,290 L822,265"/>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>Hai nhánh ① là hai giả thuyết phòng thủ cần so sánh — đó là RQ2</span><span>8</span></div>
+</section>
+
+<!-- 9. Evasion types -->
+<section class="slide">
+  <div class="kicker">Bộ sinh biến thể</div>
+  <h1>Tự sinh tập test "né kiểm duyệt" từ tập test sạch</h1>
+  <p class="sub">Mỗi kiểu né là một luật biến đổi có tham số. Không cần gán nhãn thêm: nhãn giữ nguyên theo câu gốc.</p>
+  <div class="body">
+    <table>
+      <tr><th style="width:26%">Kiểu né</th><th style="width:34%">Ví dụ</th><th>Cái khó cho mô hình</th></tr>
+      <tr><td><b>Chèn ký tự</b></td><td class="mono">đ.ồ n.g.u · đ_ồ</td><td>Tách từ sai, từ vựng không khớp</td></tr>
+      <tr><td><b>Bỏ / đổi dấu</b></td><td class="mono">do ngu · dở ngư</td><td>Một chữ không dấu ứng với nhiều chữ gốc</td></tr>
+      <tr><td><b>Teencode, viết tắt</b></td><td class="mono">ko · vl · dm</td><td>Từ ngoài từ vựng (OOV)</td></tr>
+      <tr><td><b>Tách / dính chữ</b></td><td class="mono">n g u · đồngu</td><td>Ranh giới từ bị phá</td></tr>
+      <tr><td><b>Lặp chữ</b></td><td class="mono">nguuuu</td><td>Mỗi độ dài thành một "từ" mới</td></tr>
+      <tr><td><b>Thay số / ký hiệu</b></td><td class="mono">đ0 · ng@</td><td>Ký tự lạ với tokenizer</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Danh sách kiểu né sẽ chốt sau khi thống kê trên dữ liệu thật (ViHSD, ViLexNorm), không chỉ dựa vào phỏng đoán</span><span>9</span></div>
+</section>
+
+<!-- 10. Experiment design -->
+<section class="slide">
+  <div class="kicker">Thiết kế thí nghiệm</div>
+  <h1>Cùng một mô hình, đo trên tập sạch và tập bị né</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:28%">Mô hình</th><th>Tập sạch</th><th>Tập bị né</th><th>Bị né + phòng thủ</th></tr>
+      <tr><td>Lọc từ khóa (baseline đời thực)</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Naive Bayes</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Logistic Regression</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>FFNN</td><td>—</td><td>—</td><td>—</td></tr>
+    </table>
+    <div class="cols c3" style="margin-top:26px">
+      <div class="card"><h2 class="tox">Mức tụt</h2><p>sạch − bị né → trả lời RQ1</p></div>
+      <div class="card"><h2 class="ok">Mức hồi phục</h2><p>(phòng thủ − bị né) / (sạch − bị né) → RQ2</p></div>
+      <div class="card"><h2 class="acc">Theo kiểu né</h2><p>tách bảng theo từng kiểu → RQ3</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ô "—" sẽ điền bằng Macro-F1 sau khi chạy thật. Không điền số giả.</span><span>10</span></div>
+</section>
+
+<!-- 11. Course mapping -->
+<section class="slide">
+  <div class="kicker">Gắn với bài học</div>
+  <h1>Đi sâu 2 chủ đề, dùng vừa 2 chủ đề, bỏ 1</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:27%">Chủ đề CS221</th><th style="width:13%">Mức</th><th>Dùng vào việc gì</th></tr>
+      <tr><td><b>Mô hình ngôn ngữ</b></td><td><span class="tag t-deep">SÂU</span></td><td>N-gram, MLE, add-k, interpolation, Kneser–Ney, perplexity → chọn chữ gốc theo ngữ cảnh</td></tr>
+      <tr><td><b>Gán nhãn chuỗi</b></td><td><span class="tag t-deep">SÂU</span></td><td>HMM + Viterbi tự cài để giải mã; CRF highlight đoạn độc; MEMM nếu kịp</td></tr>
+      <tr><td><b>Ngữ nghĩa vector</b></td><td><span class="tag t-mid">VỪA</span></td><td>TF-IDF từ vs n-gram ký tự; Word2Vec vs FastText (subword)</td></tr>
+      <tr><td><b>Phân tích ý kiến / phân loại</b></td><td><span class="tag t-mid">VỪA</span></td><td>NB, LR, FFNN: các mô hình bị "tấn công" và được phòng thủ</td></tr>
+      <tr><td><b>Giới thiệu</b></td><td><span class="tag t-light">NHẸ</span></td><td>Thống kê kiểu né, phân tích tay 65 mẫu</td></tr>
+      <tr><td><b>Phân tích cú pháp</b></td><td><span class="tag t-none">KHÔNG</span></td><td>Câu bị ngụy trang làm parser hỏng; nếu giảng viên yêu cầu → notebook CKY / Chu–Liu–Edmonds riêng</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Đề cương không bắt buộc cài mọi thuật toán; cần hỏi giảng viên xác nhận việc bỏ cú pháp</span><span>11</span></div>
+</section>
+
+<!-- 12. Deep 1: LM -->
+<section class="slide">
+  <div class="kicker">Đi sâu 1 · Mô hình ngôn ngữ</div>
+  <h1>LM quyết định "ko" là <i>không</i> hay <i>khô</i></h1>
+  <div class="body">
+    <div class="cols c2">
+      <div class="card">
+        <h2>Sẽ cài và so sánh</h2>
+        <ul class="clean">
+          <li>Unigram, bigram, trigram ở mức âm tiết</li>
+          <li>MLE → thấy ngay vấn đề xác suất 0</li>
+          <li>Add-k, interpolation, Kneser–Ney</li>
+          <li>Perplexity trên cùng tập, cùng từ vựng</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Câu hỏi riêng của phần này</h2>
+        <ul class="clean">
+          <li>Bậc n và cách làm mịn nào giải mã đúng nhất?</li>
+          <li>Perplexity thấp hơn có kéo theo giải mã tốt hơn không?</li>
+          <li>LM train trên văn bản chuẩn hay văn bản mạng xã hội tốt hơn?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Dữ liệu train LM: phần văn bản chuẩn của ViLexNorm và train ViHSD đã chuẩn hóa</span><span>12</span></div>
+</section>
+
+<!-- 13. Deep 2: sequence labeling -->
+<section class="slide">
+  <div class="kicker">Đi sâu 2 · Gán nhãn chuỗi</div>
+  <h1>Cùng một khung toán, hai việc: giải mã và chỉ ra bằng chứng</h1>
+  <div class="body">
+    <div class="cols c2">
+      <div class="card">
+        <h2>HMM + Viterbi → giải mã</h2>
+        <ul class="clean">
+          <li>Tự cài bằng numpy, không gọi thư viện</li>
+          <li>Phát xạ: mô hình kênh học từ cặp gốc–biến thể</li>
+          <li>Kiểm thử: Viterbi = vét cạn trên câu ngắn</li>
+          <li>Đo: độ chính xác từng chữ, tỷ lệ giảm lỗi (ERR)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>CRF → highlight đoạn độc</h2>
+        <ul class="clean">
+          <li>Nhãn BIO trên dữ liệu span ViHOS</li>
+          <li>Đặc trưng ký tự để chịu được biến thể</li>
+          <li>So: từ điển vs HMM vs CRF (vs MEMM)</li>
+          <li>Đo: char-F1, span-F1 trên văn bản gốc</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Bài giảng dùng HMM/CRF cho POS/NER; ở đây cùng cấu trúc toán, đổi nhãn</span><span>13</span></div>
+</section>
+
+<!-- 14. Data -->
+<section class="slide">
+  <div class="kicker">Dữ liệu</div>
+  <h1>Ba bộ có sẵn, một bộ tự sinh</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:22%">Bộ dữ liệu</th><th style="width:38%">Nội dung</th><th>Dùng cho</th></tr>
+      <tr><td><b>ViHSD</b></td><td>~33.000 bình luận, nhãn CLEAN / OFFENSIVE / HATE</td><td>Train và test phân loại</td></tr>
+      <tr><td><b>ViHOS</b></td><td>~11.000 bình luận có đánh dấu đoạn độc hại</td><td>Train và test CRF highlight</td></tr>
+      <tr><td><b>ViLexNorm</b></td><td>~10.000 cặp câu mạng xã hội ↔ câu chuẩn</td><td>Học mô hình kênh, train LM, đo giải mã</td></tr>
+      <tr><td><b>Tập né kiểm duyệt</b></td><td>Sinh từ test ViHSD / ViHOS bằng 6 kiểu biến đổi</td><td>Đo RQ1–RQ3</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Số lượng theo công bố của từng bộ, cần kiểm tra lại khi tải. ViHOS có thể trùng câu với ViHSD → phải lọc trùng để tránh rò rỉ test.</span><span>14</span></div>
+</section>
+
+<!-- 15. Tools -->
+<section class="slide">
+  <div class="kicker">Công cụ</div>
+  <h1>Python thuần, thư viện quen thuộc, thuật toán lõi tự cài</h1>
+  <div class="body">
+    <div class="cols c3">
+      <div class="card"><div class="num">DỮ LIỆU</div><p><b>pandas</b>, <b>Hugging Face datasets</b> (tải ViHSD)<br><b>underthesea</b> (tách từ tiếng Việt)</p></div>
+      <div class="card"><div class="num">MÔ HÌNH CÓ SẴN</div><p><b>scikit-learn</b>: NB, LR, FFNN, metric<br><b>sklearn-crfsuite</b>: CRF<br><b>gensim</b>: Word2Vec, FastText</p></div>
+      <div class="card" style="border-color:var(--acc);border-width:2px"><div class="num">TỰ CÀI (NUMPY)</div><p><b>N-gram LM</b> + làm mịn + perplexity<br><b>HMM + Viterbi</b><br><b>Bộ sinh biến thể</b></p></div>
+      <div class="card"><div class="num">DEMO</div><p><b>Streamlit</b>: một trang nhập câu, xem kết quả</p></div>
+      <div class="card"><div class="num">KIỂM THỬ</div><p><b>pytest</b>: Viterbi vs vét cạn, offset Unicode, LM xác suất tổng = 1</p></div>
+      <div class="card"><div class="num">QUẢN LÝ</div><p><b>Git</b>; mỗi thí nghiệm ghi kết quả ra JSON để báo cáo khớp code</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Tự cài phần lõi để chứng minh hiểu thuật toán; phần phụ dùng thư viện. PhoBERT chỉ thử nếu có GPU.</span><span>15</span></div>
+</section>
+
+<!-- 16. Demo -->
+<section class="slide">
+  <div class="kicker">Demo</div>
+  <h1>App chỉ có một việc: cho xem trước và sau phòng thủ</h1>
+  <div class="body">
+    <div class="card" style="padding:30px 36px">
+      <div style="font-size:14px;color:var(--mute);font-weight:700;letter-spacing:.08em">NHẬP BÌNH LUẬN</div>
+      <div class="mono" style="font-size:26px;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0 22px">m la đ.ồ n g u</div>
+      <div class="cols c3" style="gap:18px">
+        <div><div style="font-size:14px;color:var(--mute);font-weight:700">BẢN GIẢI MÃ</div><div class="mono" style="font-size:22px;margin-top:6px">mày là đồ ngu</div></div>
+        <div><div style="font-size:14px;color:var(--mute);font-weight:700">ĐOẠN ĐỘC</div><div class="mono" style="font-size:22px;margin-top:6px">m la <span class="hl">đ.ồ n g u</span></div></div>
+        <div><div style="font-size:14px;color:var(--mute);font-weight:700">NHÃN</div><div style="font-size:19px;margin-top:6px">Không phòng thủ: <b class="ok">CLEAN</b><br>Có phòng thủ: <b class="tox">OFFENSIVE</b></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Bản phác, kết quả trong khung là minh họa. Thêm 1 tab đọc bảng kết quả thực nghiệm từ file JSON.</span><span>16</span></div>
+</section>
+
+<!-- 17. Plan -->
+<section class="slide">
+  <div class="kicker">Kế hoạch tổng quan</div>
+  <h1>Sáu giai đoạn, mỗi giai đoạn ra một thứ chạy được</h1>
+  <div class="body">
+    <div class="phase">
+      <div class="ph"><div class="n">GĐ 1</div><h2>Dữ liệu</h2><ul><li>Tải 3 bộ, lọc trùng</li><li>Thống kê kiểu né</li><li>Phân tích tay 65 mẫu</li></ul><div class="out">→ EDA, danh sách kiểu né</div></div>
+      <div class="ph"><div class="n">GĐ 2</div><h2>Baseline</h2><ul><li>Lọc từ khóa</li><li>NB, LR, FFNN</li><li>trên tập sạch</li></ul><div class="out">→ Bảng kết quả đầu tiên</div></div>
+      <div class="ph"><div class="n">GĐ 3</div><h2>Tấn công</h2><ul><li>Bộ sinh biến thể</li><li>Đo mức tụt</li></ul><div class="out">→ Trả lời RQ1</div></div>
+      <div class="ph"><div class="n">GĐ 4</div><h2>Phòng thủ</h2><ul><li>N-gram LM</li><li>HMM/Viterbi giải mã</li><li>Char / FastText</li><li>CRF highlight</li></ul><div class="out">→ Trả lời RQ2</div></div>
+      <div class="ph"><div class="n">GĐ 5</div><h2>Phân tích</h2><ul><li>Lỗi theo kiểu né</li><li>15–30 mẫu đúng/sai</li><li>App demo</li></ul><div class="out">→ Trả lời RQ3</div></div>
+      <div class="ph"><div class="n">GĐ 6</div><h2>Đóng gói</h2><ul><li>Báo cáo</li><li>Slide trình bày</li><li>README tái lập</li></ul><div class="out">→ Nộp</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>GĐ 4 nặng nhất, là trọng tâm điểm. Thiếu thời gian thì cắt theo thứ tự: MEMM → FastText → app.</span><span>17</span></div>
+</section>
+
+<!-- 18. Grading -->
+<section class="slide">
+  <div class="kicker">Khớp khung chấm điểm</div>
+  <h1>Mỗi tiêu chí 2 điểm đều có sản phẩm tương ứng</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:38%">Tiêu chí (slide môn học)</th><th>Đồ án đưa ra</th></tr>
+      <tr><td>Bài toán và thách thức</td><td>Ví dụ né kiểm duyệt, vì sao tiếng Việt khó, 3 câu hỏi nghiên cứu</td></tr>
+      <tr><td>Ngữ liệu, phân tích thủ công</td><td>Thống kê kiểu né trên dữ liệu thật, bảng phân tích 65 mẫu</td></tr>
+      <tr><td>Phương pháp kèm ví dụ từ ngữ liệu</td><td>Trellis Viterbi với xác suất thật trên một câu thật, từ đầu đến cuối</td></tr>
+      <tr><td>Cài đặt thử nghiệm và đánh giá</td><td>Bảng sạch / bị né / phòng thủ; code và data khớp báo cáo</td></tr>
+      <tr><td>Nhận xét mẫu đúng và sai</td><td>Lỗi tách theo kiểu né; 15–30 mẫu phân tích nguyên nhân</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Theo slide quy định: thiếu code hoặc data khớp báo cáo sẽ bị trừ điểm cài đặt, ngữ liệu và nhận xét</span><span>18</span></div>
+</section>
+
+<!-- 19. Open decisions -->
+<section class="slide">
+  <div class="kicker">Cần chốt</div>
+  <h1>Bốn việc phải thống nhất trước khi code</h1>
+  <div class="body">
+    <div class="cols c2">
+      <div class="card"><div class="num">1 · GIẢNG VIÊN</div><h2>Bỏ phân tích cú pháp có được không?</h2><p>Nếu không: thêm notebook CKY / Chu–Liu–Edmonds riêng.</p></div>
+      <div class="card"><div class="num">2 · TÊN ĐỀ TÀI</div><h2>Phần "đánh giá mức độ" làm thế nào?</h2><p>Đề xuất: đo xem né kiểm duyệt có làm câu HATE bị chấm nhẹ đi không. Hoặc xin chỉnh tên đề tài.</p></div>
+      <div class="card"><div class="num">3 · TÀI NGUYÊN</div><h2>Có GPU không?</h2><p>Không có: bỏ PhoBERT, mọi phần còn lại chạy CPU.</p></div>
+      <div class="card"><div class="num">4 · DỮ LIỆU</div><h2>Giấy phép và quyền tải</h2><p>Kiểm tra điều khoản ViHSD, ViHOS, ViLexNorm trước khi dùng.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bước tiếp theo sau khi chốt: GĐ 1 — tải dữ liệu và thống kê các kiểu né</span><span>19</span></div>
+</section>
+
+</body>
+</html>
