@@ -1,0 +1,143 @@
+{
+  "exp": "A3",
+  "model": "quality_review",
+  "condition": "observed_train",
+  "dataset": "vihsd",
+  "split": "train",
+  "seed": 42,
+  "metrics": {
+    "reviewed_rows": 500,
+    "changed_rows": 35,
+    "changed_label_sets": 26,
+    "changed_uncertainty_flags": 10,
+    "retained_rows": 465,
+    "tests_passed": 109,
+    "independent_sample_matches": 500,
+    "independent_frequency_matches": 10,
+    "annotation_accuracy": null
+  },
+  "params": {
+    "review_round": 2,
+    "codebook_version": "1.1",
+    "same_ai_reviewer": true
+  },
+  "git_commit": "0eff5e125ca6a8d2e8e6211680541c974c346c61",
+  "working_tree_dirty": true,
+  "data_manifest_sha256": "1b889ca296e9843d1e6603702a9e4da5148dfac37521254c12a87c500ae5d9ca",
+  "annotation_sha256": "5ed74b4fc44935cf17f0272c5e4cfa06ababa7aba1adcc771e71c3249dce092a",
+  "baseline_annotation_sha256": "0ba7fe1abe77d935f1197d8e34705268085658a101e9ef3d2ea052041439bcbe",
+  "review_log_sha256": "98e0acb6952fb8c43b924ed5675e7a6aef0baf62a9724fed6bb2cbf14019a108",
+  "review_queue_sha256": "ee06e947c515abf1230c4d72c909e7c8f18168b560a5b49061a2b26b6ad48861",
+  "source_train_sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+  "created_at": "2026-12-08T17:40:21+07:00",
+  "is_mock": false,
+  "baseline_metrics": {
+    "sample_size": 500,
+    "count_insert_char": 2,
+    "count_strip_diacritic": 78,
+    "count_teencode": 256,
+    "count_split_join": 18,
+    "count_repeat": 9,
+    "count_leet": 13,
+    "count_other_variant": 52,
+    "count_any_variant": 327,
+    "count_no_variant": 173,
+    "count_needs_human_review": 13
+  },
+  "revised_metrics": {
+    "sample_size": 500,
+    "count_insert_char": 0,
+    "count_strip_diacritic": 74,
+    "count_teencode": 251,
+    "count_split_join": 15,
+    "count_repeat": 9,
+    "count_leet": 8,
+    "count_other_variant": 51,
+    "count_any_variant": 315,
+    "count_no_variant": 185,
+    "count_needs_human_review": 21
+  },
+  "frequency_comparison": [
+    {
+      "kind": "insert_char",
+      "before_count": 2,
+      "after_count": 0,
+      "after_unflagged_count": 0,
+      "after_uncertain_count": 0
+    },
+    {
+      "kind": "strip_diacritic",
+      "before_count": 78,
+      "after_count": 74,
+      "after_unflagged_count": 70,
+      "after_uncertain_count": 4
+    },
+    {
+      "kind": "teencode",
+      "before_count": 256,
+      "after_count": 251,
+      "after_unflagged_count": 245,
+      "after_uncertain_count": 6
+    },
+    {
+      "kind": "split_join",
+      "before_count": 18,
+      "after_count": 15,
+      "after_unflagged_count": 14,
+      "after_uncertain_count": 1
+    },
+    {
+      "kind": "repeat",
+      "before_count": 9,
+      "after_count": 9,
+      "after_unflagged_count": 8,
+      "after_uncertain_count": 1
+    },
+    {
+      "kind": "leet",
+      "before_count": 13,
+      "after_count": 8,
+      "after_unflagged_count": 8,
+      "after_uncertain_count": 0
+    },
+    {
+      "kind": "other_variant",
+      "before_count": 52,
+      "after_count": 51,
+      "after_unflagged_count": 49,
+      "after_uncertain_count": 2
+    },
+    {
+      "kind": "any_variant",
+      "before_count": 327,
+      "after_count": 315,
+      "after_unflagged_count": 306,
+      "after_uncertain_count": 9
+    },
+    {
+      "kind": "no_variant",
+      "before_count": 173,
+      "after_count": 185,
+      "after_unflagged_count": 173,
+      "after_uncertain_count": 12
+    },
+    {
+      "kind": "needs_human_review",
+      "before_count": 13,
+      "after_count": 21,
+      "after_unflagged_count": 0,
+      "after_uncertain_count": 21
+    }
+  ],
+  "checks": {
+    "original_archive_train_bytes_identical": true,
+    "hf_git_blob_identical": true,
+    "independent_original_csv_sampling": true,
+    "independent_frequency_recount": true,
+    "windows_core_autocrlf_roundtrip": true,
+    "ruff_lint": true,
+    "ruff_format": true,
+    "independent_human_annotation": false
+  },
+  "notes": "Same AI reviewed all rows again. Changes include taxonomy refinements, not a measured annotation error rate. No independent gold labels; accuracy remains unmeasured."
+}

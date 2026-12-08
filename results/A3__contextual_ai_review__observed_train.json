@@ -1,0 +1,157 @@
+{
+  "exp": "A3",
+  "model": "contextual_ai_review",
+  "condition": "observed_train",
+  "dataset": "vihsd",
+  "split": "train",
+  "seed": 42,
+  "metrics": {
+    "sample_size": 500,
+    "count_insert_char": 0,
+    "count_strip_diacritic": 74,
+    "count_teencode": 251,
+    "count_split_join": 15,
+    "count_repeat": 9,
+    "count_leet": 8,
+    "count_other_variant": 51,
+    "count_any_variant": 315,
+    "count_no_variant": 185,
+    "count_needs_human_review": 21
+  },
+  "params": {
+    "sampling": "simple_random_without_replacement",
+    "size": 500,
+    "multilabel": true
+  },
+  "git_commit": "0eff5e125ca6a8d2e8e6211680541c974c346c61",
+  "working_tree_dirty": true,
+  "data_manifest_sha256": "1b889ca296e9843d1e6603702a9e4da5148dfac37521254c12a87c500ae5d9ca",
+  "annotation_sha256": "5ed74b4fc44935cf17f0272c5e4cfa06ababa7aba1adcc771e71c3249dce092a",
+  "train_sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+  "created_at": "2026-12-08T17:37:22+07:00",
+  "is_mock": false,
+  "label_counts": {
+    "HATE": 314,
+    "OFFENSIVE": 186
+  },
+  "unique_texts": 498,
+  "annotation_method": "contextual_ai_review",
+  "human_reviewed_rows": 0,
+  "review_round": 2,
+  "codebook_version": "1.1",
+  "review_independence": "Same AI second pass; no independent annotator validation",
+  "uncertain_rows": 21,
+  "frequency_table": [
+    {
+      "kind": "insert_char",
+      "count": 0,
+      "total": 500,
+      "percent": 0.0,
+      "offensive_count": 0,
+      "hate_count": 0,
+      "unflagged_count": 0,
+      "uncertain_count": 0,
+      "unflagged_percent": 0.0
+    },
+    {
+      "kind": "strip_diacritic",
+      "count": 74,
+      "total": 500,
+      "percent": 14.8,
+      "offensive_count": 18,
+      "hate_count": 56,
+      "unflagged_count": 70,
+      "uncertain_count": 4,
+      "unflagged_percent": 14.0
+    },
+    {
+      "kind": "teencode",
+      "count": 251,
+      "total": 500,
+      "percent": 50.2,
+      "offensive_count": 95,
+      "hate_count": 156,
+      "unflagged_count": 245,
+      "uncertain_count": 6,
+      "unflagged_percent": 49.0
+    },
+    {
+      "kind": "split_join",
+      "count": 15,
+      "total": 500,
+      "percent": 3.0,
+      "offensive_count": 4,
+      "hate_count": 11,
+      "unflagged_count": 14,
+      "uncertain_count": 1,
+      "unflagged_percent": 2.8
+    },
+    {
+      "kind": "repeat",
+      "count": 9,
+      "total": 500,
+      "percent": 1.8,
+      "offensive_count": 1,
+      "hate_count": 8,
+      "unflagged_count": 8,
+      "uncertain_count": 1,
+      "unflagged_percent": 1.6
+    },
+    {
+      "kind": "leet",
+      "count": 8,
+      "total": 500,
+      "percent": 1.6,
+      "offensive_count": 4,
+      "hate_count": 4,
+      "unflagged_count": 8,
+      "uncertain_count": 0,
+      "unflagged_percent": 1.6
+    },
+    {
+      "kind": "other_variant",
+      "count": 51,
+      "total": 500,
+      "percent": 10.2,
+      "offensive_count": 14,
+      "hate_count": 37,
+      "unflagged_count": 49,
+      "uncertain_count": 2,
+      "unflagged_percent": 9.8
+    },
+    {
+      "kind": "any_variant",
+      "count": 315,
+      "total": 500,
+      "percent": 63.0,
+      "offensive_count": 117,
+      "hate_count": 198,
+      "unflagged_count": 306,
+      "uncertain_count": 9,
+      "unflagged_percent": 61.2
+    },
+    {
+      "kind": "no_variant",
+      "count": 185,
+      "total": 500,
+      "percent": 37.0,
+      "offensive_count": 69,
+      "hate_count": 116,
+      "unflagged_count": 173,
+      "uncertain_count": 12,
+      "unflagged_percent": 34.6
+    },
+    {
+      "kind": "needs_human_review",
+      "count": 21,
+      "total": 500,
+      "percent": 4.2,
+      "offensive_count": 11,
+      "hate_count": 10,
+      "unflagged_count": 0,
+      "uncertain_count": 21,
+      "unflagged_percent": 0.0
+    }
+  ],
+  "notes": "Observed writing patterns, not proven evasion intent. Unflagged counts are sensitivity analysis, not measured annotation accuracy."
+}
