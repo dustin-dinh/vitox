@@ -1,0 +1,11 @@
+kind,count,total,percent,offensive_count,hate_count,unflagged_count,uncertain_count,unflagged_percent
+insert_char,0,500,0.0,0,0,0,0,0.0
+strip_diacritic,74,500,14.8,18,56,70,4,14.0
+teencode,251,500,50.2,95,156,245,6,49.0
+split_join,15,500,3.0,4,11,14,1,2.8
+repeat,9,500,1.8,1,8,8,1,1.6
+leet,8,500,1.6,4,4,8,0,1.6
+other_variant,51,500,10.2,14,37,49,2,9.8
+any_variant,315,500,63.0,117,198,306,9,61.2
+no_variant,185,500,37.0,69,116,173,12,34.6
+needs_human_review,21,500,4.2,11,10,0,21,0.0

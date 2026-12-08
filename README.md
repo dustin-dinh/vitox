@@ -11,7 +11,8 @@
 Bước A1 bổ sung môi trường kiểm tra chất lượng và CI. Bước A2 cung cấp hợp đồng
 giao diện, bốn stub và ba JSON minh họa để các thành viên ghép hệ thống song song.
 Thuật toán thật, app và bộ chạy thí nghiệm sẽ được triển khai ở các bước tiếp theo.
-Hiện chưa có kết quả thực nghiệm.
+A3 đã có khảo sát AI trên 500 câu OFFENSIVE/HATE thật từ train ViHSD; chưa có
+kết quả huấn luyện/đánh giá mô hình.
 
 ## Cấu trúc
 
@@ -121,8 +122,18 @@ import, hợp đồng, offset Unicode và JSON mẫu. Kiểm thử thuật toán
 
 ## Dữ liệu và chạy lại thí nghiệm
 
-- Chưa có script tải dữ liệu hoặc chạy thí nghiệm ở A1.
-- C1–C2 sẽ bổ sung nguồn dữ liệu, giấy phép, manifest và `load_split(dataset, split)`.
+- A3 đã có [CSV khảo sát](data/annotations/evasion_audit.csv),
+  [bảng tần suất](report/tables/evasion_audit.md) và
+  [bảng mã gán nhãn](data/annotations/evasion_audit_codebook.md).
+- Tải train nguồn tác giả và tái lập mẫu/bảng theo [data/README.md](data/README.md):
+  `python -m vitox.evasion.audit prepare --download`, rồi
+  `python -m vitox.evasion.audit summarize` trong môi trường dự án.
+- Bộ khảo sát đã được cùng AI đọc lại hai lượt, có 21 câu ưu tiên người rà lại; các tỷ lệ chỉ
+  mô tả cách viết quan sát được, không xác nhận ý định né kiểm duyệt.
+- Có [nhật ký rà 500 câu](data/annotations/evasion_audit_review_log.csv),
+  [hàng đợi 21 câu](data/annotations/evasion_audit_review_queue.csv) và
+  [kết quả kiểm tra sâu](report/notes/A3_QUALITY_REVIEW.md).
+- C1–C2 còn ViHOS/các nguồn khác, lọc trùng chéo, manifest split cuối và `load_split(dataset, split)`.
 - A7 sẽ bổ sung dữ liệu bị né; C11 sẽ cung cấp `experiments/run.py` và lệnh tái lập.
 - Dữ liệu gốc đặt trong `data/raw/`, dữ liệu sinh ra trong `data/derived/`; hai thư mục
   được bỏ qua bởi Git, ngoại trừ README.

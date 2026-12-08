@@ -1,0 +1,37 @@
+{
+  "dataset": "vihsd",
+  "split": "train",
+  "repository": "sonlam1102/vihsd",
+  "source_revision": "826ef5efdda8f397e8b76b1ac26e05edda20ded6",
+  "source_url": "https://raw.githubusercontent.com/sonlam1102/vihsd/826ef5efdda8f397e8b76b1ac26e05edda20ded6/data/vihsd.zip",
+  "archive_sha256": "1d823c4c86a8aede83555c64da4e1be24146967aac6b30cdaf8603d4910f328d",
+  "archive_entry_read": "vihsd/train.csv",
+  "train_sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+  "train_git_blob_sha1": "e5a75a047e8c27a28f5d5893947d998dec57fb7c",
+  "matching_hf_repository": "uitnlp/vihsd",
+  "matching_hf_revision": "88e81b36ca376867640dad9df295e0f7d499ab80",
+  "access_note": "Official HF download gated; public archive hosted by the authors used.",
+  "license_metadata_hf": "mit",
+  "authors_usage_note": "Research purposes only",
+  "authors_readme_url": "https://raw.githubusercontent.com/sonlam1102/vihsd/826ef5efdda8f397e8b76b1ac26e05edda20ded6/README.md",
+  "label_map": {
+    "0": "CLEAN",
+    "1": "OFFENSIVE",
+    "2": "HATE"
+  },
+  "label_map_reference": "https://arxiv.org/html/2103.11528#S3.SS5",
+  "train_rows": 24048,
+  "train_label_counts": {
+    "CLEAN": 19886,
+    "HATE": 2556,
+    "OFFENSIVE": 1606
+  },
+  "eligible_rows": 4162,
+  "sampling": "Python random.Random(seed).sample over original ordered eligible rows",
+  "seed": 42,
+  "sample_size": 500,
+  "normalization": "NFC at read time only",
+  "source_row_index": "0-based data record, excludes CSV header",
+  "deduplication": "Not applied: uniform sampling unit is the original row",
+  "split_scope": "A3 train-only bootstrap; not the final C1 cross-dataset split manifest"
+}
