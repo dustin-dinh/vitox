@@ -1,13 +1,14 @@
 # dữ liệu — chỉ giữ README
 data/raw/*
 !data/raw/README.md
+
 data/derived/*
 !data/derived/README.md
 
 # Python
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
@@ -17,3 +18,27 @@ __pycache__/
 *.pt
 *.pkl
 .env
+.env.*
+!.env.example
+*.joblib
+*.safetensors
+*.onnx
+*.ckpt
+
+# môi trường, build và báo cáo kiểm thử
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.tox/
+.nox/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# file hệ điều hành
+.DS_Store
+Thumbs.db

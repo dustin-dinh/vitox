@@ -1,0 +1,20 @@
+{
+  "exp": "X1",
+  "model": "stub_classifier",
+  "condition": "evaded_strip_diacritic",
+  "dataset": "vihsd",
+  "split": "dev",
+  "seed": 42,
+  "metrics": {
+    "macro_f1": 0.5,
+    "f1_clean": 0.7,
+    "f1_offensive": 0.5,
+    "f1_hate": 0.3
+  },
+  "params": {},
+  "git_commit": "mock",
+  "data_manifest_sha256": null,
+  "created_at": "2026-12-08T00:00:00+07:00",
+  "is_mock": true,
+  "notes": "Số liệu minh họa A2 để thử bảng/biểu đồ; không sinh từ mô hình, không dùng trong báo cáo thực nghiệm."
+}
