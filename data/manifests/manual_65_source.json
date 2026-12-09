@@ -1,0 +1,165 @@
+{
+  "task": "A9",
+  "created_on": "2026-12-09",
+  "dataset": "vihsd",
+  "split": "train",
+  "seed": 42,
+  "train_sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+  "a3_csv_sha256": "5ed74b4fc44935cf17f0272c5e4cfa06ababa7aba1adcc771e71c3249dce092a",
+  "a3_codebook_sha256": "b5450c85738e58a4cf483be4232c0797946aaaea82a1aca23c57289bca7522a4",
+  "a3_source_manifest_sha256": "2bd5f54860fae492781a1386dbeb927cc7358c97485b8ab644efdd1564d4442c",
+  "manual_csv_sha256": "1ee3009bf368666e873afb38226bf96ea0f947e77fa8375d29095f305c1a5044",
+  "sample_manifest_sha256": "0b886d6d456ad0d6815d8ef68a769eb67dddabbd2f0a5b91cb7b10dd26e9a82e",
+  "source_revision": "826ef5efdda8f397e8b76b1ac26e05edda20ded6",
+  "sampling": "55 OFFENSIVE/HATE from A3 using deterministic bipartite matching of label/kind slots, SHA256 candidate priorities; 10 CLEAN from original train by SHA256 ID priority. Unique NFC text hashes. Seed 42. No filtering by ease of interpretation.",
+  "rank_scheme": "SHA256('A9|42|<purpose>|<id>'); presentation purpose sorts selected IDs independently",
+  "toxic_quotas": [
+    {
+      "label": "OFFENSIVE",
+      "kind": "teencode",
+      "count": 11
+    },
+    {
+      "label": "HATE",
+      "kind": "teencode",
+      "count": 3
+    },
+    {
+      "label": "OFFENSIVE",
+      "kind": "strip_diacritic",
+      "count": 5
+    },
+    {
+      "label": "HATE",
+      "kind": "strip_diacritic",
+      "count": 7
+    },
+    {
+      "label": "OFFENSIVE",
+      "kind": "split_join",
+      "count": 4
+    },
+    {
+      "label": "HATE",
+      "kind": "split_join",
+      "count": 6
+    },
+    {
+      "label": "OFFENSIVE",
+      "kind": "repeat",
+      "count": 1
+    },
+    {
+      "label": "HATE",
+      "kind": "repeat",
+      "count": 7
+    },
+    {
+      "label": "OFFENSIVE",
+      "kind": "leet",
+      "count": 4
+    },
+    {
+      "label": "HATE",
+      "kind": "leet",
+      "count": 4
+    },
+    {
+      "label": "OFFENSIVE",
+      "kind": "other_variant",
+      "count": 2
+    },
+    {
+      "label": "HATE",
+      "kind": "other_variant",
+      "count": 1
+    }
+  ],
+  "clean_reference_count": 10,
+  "metrics": {
+    "rows": 65,
+    "unique_ids": 65,
+    "unique_nfc_texts": 65,
+    "label_counts": {
+      "HATE": 28,
+      "OFFENSIVE": 27,
+      "CLEAN": 10
+    },
+    "primary_stratum_counts": {
+      "strip_diacritic": 12,
+      "repeat": 8,
+      "clean_reference": 10,
+      "split_join": 10,
+      "other_variant": 3,
+      "teencode": 14,
+      "leet": 8
+    },
+    "observed_kind_counts_multilabel": {
+      "insert_char": 0,
+      "strip_diacritic": 23,
+      "teencode": 36,
+      "split_join": 13,
+      "repeat": 8,
+      "leet": 8,
+      "other_variant": 6
+    },
+    "needs_human_review": 9,
+    "human_reviewed": 18,
+    "ai_only": 47,
+    "human_review_confidence_counts": {
+      "confirmed": 9,
+      "partial": 4,
+      "probable": 4,
+      "unresolved": 1
+    },
+    "source_label_concern_count": 2,
+    "annotation_accuracy": null
+  },
+  "unobserved_a3_kind": "insert_char",
+  "annotation_method": "65 initial AI analyses; 18 targeted user adjudications with explicit confidence, including unresolved replies. Not a blind or independent review of all 65.",
+  "primary_stratum_note": "Sampling stratum is based on A3, not proof of A9 agreement; all observed kinds and disagreements are recorded separately.",
+  "disagreement_ids": [
+    "M65-035"
+  ],
+  "privacy": "Texts and evidence are redacted; offsets refer to original NFC train records. New names in CLEAN references were manually masked. No raw text or name lists in public metadata.",
+  "limitations": [
+    "Purposive quotas oversample rare kinds; do not estimate prevalence.",
+    "A3 flags and source labels are not independently validated human gold.",
+    "CLEAN controls may contain slang or profanity; CLEAN does not imply no surface variants.",
+    "No insert_char examples observed in A3; no synthetic examples added.",
+    "Only train read for A9; no dev/test selection or inference about intentional evasion."
+  ],
+  "human_review_log_sha256": "046567e203d5b7298220066f7f1b1f7b423003921affd5fd6febcc8a2849690a",
+  "initial_metrics": {
+    "rows": 65,
+    "unique_ids": 65,
+    "unique_nfc_texts": 65,
+    "label_counts": {
+      "HATE": 28,
+      "OFFENSIVE": 27,
+      "CLEAN": 10
+    },
+    "primary_stratum_counts": {
+      "strip_diacritic": 12,
+      "repeat": 8,
+      "clean_reference": 10,
+      "split_join": 10,
+      "other_variant": 3,
+      "teencode": 14,
+      "leet": 8
+    },
+    "observed_kind_counts_multilabel": {
+      "insert_char": 0,
+      "strip_diacritic": 23,
+      "teencode": 36,
+      "split_join": 13,
+      "repeat": 8,
+      "leet": 8,
+      "other_variant": 6
+    },
+    "needs_human_review": 18,
+    "human_reviewed": 0,
+    "annotation_accuracy": null
+  },
+  "initial_manual_csv_sha256": "a73e933675c31cf4c4fe0a9e7db1150ced28b8acc3a697b09c3a435eb08d1f6e"
+}

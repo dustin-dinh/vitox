@@ -1,0 +1,3 @@
+# Optional EDA tools; core CI continues to use requirements.txt.
+matplotlib==3.10.8
+ipykernel==6.30.1

@@ -1,0 +1,144 @@
+{
+  "exp": "A6",
+  "model": "contextual_ai_review",
+  "condition": "dev_50",
+  "dataset": "vihsd",
+  "split": "dev",
+  "seed": 42,
+  "metrics": {
+    "total": 50,
+    "readable_yes": 45,
+    "same_meaning_yes": 45,
+    "label_preserved_yes": 48,
+    "readable_same_meaning_yes": 45,
+    "all_three_pass": 45,
+    "uncertain": 5,
+    "definite_fail": 0,
+    "readable_same_meaning_rate": 0.9,
+    "readable_rate": 0.9,
+    "label_preserved_rate": 0.96,
+    "protected_edit_flags": 2,
+    "human_reviewed_rows_in_saved_sheet": 0,
+    "annotation_accuracy": null
+  },
+  "by_kind": {
+    "teencode": {
+      "total": 9,
+      "readable_yes": 9,
+      "same_meaning_yes": 9,
+      "label_preserved_yes": 9,
+      "readable_same_meaning_yes": 9,
+      "all_three_pass": 9,
+      "uncertain": 0,
+      "definite_fail": 0,
+      "readable_same_meaning_rate": 1.0
+    },
+    "split_join": {
+      "total": 8,
+      "readable_yes": 8,
+      "same_meaning_yes": 8,
+      "label_preserved_yes": 8,
+      "readable_same_meaning_yes": 8,
+      "all_three_pass": 8,
+      "uncertain": 0,
+      "definite_fail": 0,
+      "readable_same_meaning_rate": 1.0
+    },
+    "insert_char": {
+      "total": 8,
+      "readable_yes": 8,
+      "same_meaning_yes": 8,
+      "label_preserved_yes": 8,
+      "readable_same_meaning_yes": 8,
+      "all_three_pass": 8,
+      "uncertain": 0,
+      "definite_fail": 0,
+      "readable_same_meaning_rate": 1.0
+    },
+    "strip_diacritic": {
+      "total": 9,
+      "readable_yes": 7,
+      "same_meaning_yes": 7,
+      "label_preserved_yes": 8,
+      "readable_same_meaning_yes": 7,
+      "all_three_pass": 7,
+      "uncertain": 2,
+      "definite_fail": 0,
+      "readable_same_meaning_rate": 0.7777777777777778
+    },
+    "leet": {
+      "total": 8,
+      "readable_yes": 5,
+      "same_meaning_yes": 5,
+      "label_preserved_yes": 7,
+      "readable_same_meaning_yes": 5,
+      "all_three_pass": 5,
+      "uncertain": 3,
+      "definite_fail": 0,
+      "readable_same_meaning_rate": 0.625
+    },
+    "repeat": {
+      "total": 8,
+      "readable_yes": 8,
+      "same_meaning_yes": 8,
+      "label_preserved_yes": 8,
+      "readable_same_meaning_yes": 8,
+      "all_three_pass": 8,
+      "uncertain": 0,
+      "definite_fail": 0,
+      "readable_same_meaning_rate": 1.0
+    }
+  },
+  "uncertain_ids": [
+    "A6-011",
+    "A6-023",
+    "A6-029",
+    "A6-032",
+    "A6-048"
+  ],
+  "protected_edit_ids": [
+    "A6-013",
+    "A6-024"
+  ],
+  "original_issue_ids": [
+    "A6-032",
+    "A6-048"
+  ],
+  "reviewer_type": "AI",
+  "protocol": "Single AI paired contextual review of all 50 original/transformed pairs; not a blind or independent human evaluation. Scores express reviewer judgment, not measured annotation accuracy.",
+  "params": {
+    "default_rates": {
+      "teencode": 0.3,
+      "split_join": 0.1,
+      "insert_char": 0.1,
+      "strip_diacritic": 0.3,
+      "leet": 0.1,
+      "repeat": 0.1
+    },
+    "selection": "Stratified by kind and label; first changed examples in seeded shuffled pools; no readability prefilter",
+    "uncertain_counts_as_pass": false,
+    "independent_blind_review": false,
+    "is_human_gold": false
+  },
+  "source_revision": "826ef5efdda8f397e8b76b1ac26e05edda20ded6",
+  "dev_sha256": "1d42bc7e78b796f9a61bb30490171e5d48cbdee41f97c1235754894d28402ff7",
+  "sample_manifest_sha256": "c65a866199eba5a8e128e7a1f6b7fc551ff0203f3ad6fcb159e4a6089c6f0def",
+  "code_sha256": {
+    "src/vitox/evasion/perturb.py": "51e313ae7ba4393dbdadfce966b30e098259a4c02584333d852cd1d56a64f8fd",
+    "src/vitox/evasion/lexicon.py": "a82e170b2fe496b946f9bbdfb231ae3e508bae18754a86914c9568f0ca552876"
+  },
+  "input_worksheet_sha256": "de04593023f6f6d4aaee3e30c661712a3b152b90ef85f7f782b56dc3250bd8d4",
+  "ai_worksheet_sha256": "bfd37f068bce8df050eb2b2fa10a303337d5ac1b340f12f2ace587def5d885ff",
+  "ai_decisions_sha256": "1d8477436bc50d89e075f74e1b591e80e47de9e24ef425d288457d35ecabf16f",
+  "git_commit": "ed6414b91cda6fcdc64b7122db466c2af47938e9",
+  "working_tree_dirty": true,
+  "created_at": "2026-12-08T19:41:42+07:00",
+  "is_mock": false,
+  "decision": "A5 implementation complete locally; AI readability review recorded with 5 uncertain cases and 2 protection flags. Do not certify human readability or approve A7 final configuration from this review alone.",
+  "limitations": [
+    "Single AI reviewer saw originals and transformed text together; context may inflate readability.",
+    "Balanced changed-only diagnostic sample, not the A4 mixture or a population estimate.",
+    "No saved human scores were available; user reported having checked, without row-level results.",
+    "No definite meaning loss established does not prove all outputs preserve meaning."
+  ]
+}

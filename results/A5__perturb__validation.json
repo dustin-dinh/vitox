@@ -1,0 +1,147 @@
+{
+  "exp": "A5",
+  "model": "perturb",
+  "condition": "validation",
+  "dataset": "synthetic_cases_and_A3_vihsd",
+  "split": "train",
+  "seed": 42,
+  "metrics": {
+    "pytest_passed_total": 224,
+    "pytest_added_since_A3": 115,
+    "pytest_skipped": 0,
+    "integration_cases": 6000,
+    "teencode_rules": 20,
+    "canonical_teencode_words": 17
+  },
+  "params": {
+    "default_rates": {
+      "insert_char": 0.1,
+      "strip_diacritic": 0.3,
+      "teencode": 0.3,
+      "split_join": 0.1,
+      "repeat": 0.1,
+      "leet": 0.1
+    },
+    "mixture_counts": {
+      "insert_char": 0,
+      "strip_diacritic": 70,
+      "teencode": 245,
+      "split_join": 14,
+      "repeat": 8,
+      "leet": 8
+    },
+    "mixture_weights": {
+      "insert_char": 0.0,
+      "strip_diacritic": 0.2028985507246377,
+      "teencode": 0.7101449275362319,
+      "split_join": 0.04057971014492753,
+      "repeat": 0.02318840579710145,
+      "leet": 0.02318840579710145
+    },
+    "split_join_weights_when_both_eligible": {
+      "join": 6,
+      "split": 1
+    },
+    "rate_unit": "eligible syllable/anchor",
+    "python_version": "3.12.12",
+    "pytest_version": "9.0.2",
+    "ruff_version": "0.14.10"
+  },
+  "git_commit": "ed6414b91cda6fcdc64b7122db466c2af47938e9",
+  "working_tree_dirty": true,
+  "data_manifest_sha256": "1b889ca296e9843d1e6603702a9e4da5148dfac37521254c12a87c500ae5d9ca",
+  "a3_annotation_sha256": "5ed74b4fc44935cf17f0272c5e4cfa06ababa7aba1adcc771e71c3249dce092a",
+  "code_sha256": {
+    "src/vitox/evasion/perturb.py": "51e313ae7ba4393dbdadfce966b30e098259a4c02584333d852cd1d56a64f8fd",
+    "src/vitox/evasion/lexicon.py": "a82e170b2fe496b946f9bbdfb231ae3e508bae18754a86914c9568f0ca552876",
+    "src/vitox/evasion/__init__.py": "6e5ba19268bc0dd37605f0877fded288f36f93e14acc0ced7c8ac3f2cf255407",
+    "src/vitox/stubs.py": "d111e88eea1cc6e2fea369cf56c88236a54af93908e420cd189b7c350a22fb7a",
+    "tests/test_perturb.py": "80ddc94276cc28e072b5d06d2b6c12f041750de37bcc74833ad15bb9479d8422",
+    "tests/test_contracts.py": "dd8aee3398d9b01a627cc5daeb2ff62fcd5df7347c78d5940f6c38c8b99b2510"
+  },
+  "created_at": "2026-12-08T18:33:27+07:00",
+  "is_mock": false,
+  "integration": {
+    "cases": 6000,
+    "dataset": "A3 ViHSD train sample",
+    "seed": 42,
+    "checks": "determinism, character provenance, and operation-specific invariants",
+    "by_kind": {
+      "insert_char": {
+        "default_rate": {
+          "rate": 0.1,
+          "cases": 500,
+          "changed": 450
+        },
+        "full_rate": {
+          "rate": 1.0,
+          "cases": 500,
+          "changed": 477
+        }
+      },
+      "strip_diacritic": {
+        "default_rate": {
+          "rate": 0.3,
+          "cases": 500,
+          "changed": 430
+        },
+        "full_rate": {
+          "rate": 1.0,
+          "cases": 500,
+          "changed": 451
+        }
+      },
+      "teencode": {
+        "default_rate": {
+          "rate": 0.3,
+          "cases": 500,
+          "changed": 121
+        },
+        "full_rate": {
+          "rate": 1.0,
+          "cases": 500,
+          "changed": 226
+        }
+      },
+      "split_join": {
+        "default_rate": {
+          "rate": 0.1,
+          "cases": 500,
+          "changed": 460
+        },
+        "full_rate": {
+          "rate": 1.0,
+          "cases": 500,
+          "changed": 482
+        }
+      },
+      "repeat": {
+        "default_rate": {
+          "rate": 0.1,
+          "cases": 500,
+          "changed": 469
+        },
+        "full_rate": {
+          "rate": 1.0,
+          "cases": 500,
+          "changed": 483
+        }
+      },
+      "leet": {
+        "default_rate": {
+          "rate": 0.1,
+          "cases": 500,
+          "changed": 469
+        },
+        "full_rate": {
+          "rate": 1.0,
+          "cases": 500,
+          "changed": 483
+        }
+      }
+    }
+  },
+  "readability_assessed": false,
+  "a6_completed": false,
+  "notes": "Implementation/offset validation only, not classifier scores or human readability. Integration calls intentionally reset seed 42 per sentence: changed counts are diagnostics, not population prevalence; A7 should derive stable per-ID child seeds."
+}

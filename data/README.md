@@ -72,3 +72,15 @@ gắn cờ chưa chắc; đó là phân tích độ nhạy, không phải đo đ
 Đây là **bootstrap train cho A3**, chưa hoàn tất toàn bộ C1/C2: ViHOS, giấy phép của
 các bộ còn lại, đối chiếu trùng chéo, manifest split cuối và `load_split` vẫn thuộc
 công việc tiếp theo của C. Không dùng manifest mẫu A3 làm split huấn luyện chính thức.
+
+## EDA mô tả A8 — train/test ViHSD gốc
+
+Theo yêu cầu EDA ngày 2026-12-09, công cụ đọc thêm thành viên `vihsd/test.csv`
+trực tiếp từ cùng ZIP đã kiểm hash, chỉ tính số tổng hợp và vẽ hình; không thay
+split hay dùng test chọn luật/mô hình. A6 trước đó đã dùng dev để rà đọc hiểu.
+Phạm vi chỉ train ở trên là phạm vi riêng của A3, không phải lịch sử đọc toàn dự án.
+
+Nguồn và hash train/test dùng cho EDA ở `manifests/vihsd_eda_source.json`.
+Chưa có C1/ViHOS nên đây là bản EDA tạm trên split tác giả, chưa phải split cuối
+của nhóm. Hướng dẫn, định nghĩa chỉ số và bốn hình:
+[notebooks/eda/README.md](../notebooks/eda/README.md).

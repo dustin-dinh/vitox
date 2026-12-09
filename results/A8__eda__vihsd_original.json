@@ -1,0 +1,146 @@
+{
+  "exp": "A8",
+  "model": "descriptive_eda",
+  "condition": "vihsd_original",
+  "dataset": "vihsd",
+  "split": "train_test",
+  "seed": null,
+  "scope": "ViHSD original splits; preliminary before C1 deduplication",
+  "c1_finalized": false,
+  "is_mock": false,
+  "metrics": {
+    "train_vocabulary_types": 9957,
+    "splits": {
+      "train": {
+        "rows": 24048,
+        "empty_text_rows": 2,
+        "label_counts": {
+          "CLEAN": 19886,
+          "OFFENSIVE": 1606,
+          "HATE": 2556
+        },
+        "label_rates": {
+          "CLEAN": 0.8269294743845642,
+          "OFFENSIVE": 0.0667831004657352,
+          "HATE": 0.1062874251497006
+        },
+        "length_codepoints": {
+          "min": 0,
+          "mean": 49.119219893546244,
+          "median": 33.0,
+          "p95": 135,
+          "max": 20809
+        },
+        "length_letter_tokens": {
+          "min": 0,
+          "mean": 11.255572188955423,
+          "median": 8.0,
+          "p95": 31,
+          "max": 3702
+        },
+        "accent_category_counts": {
+          "has_vietnamese_marked_character": 22224,
+          "latin_without_vietnamese_marked_character": 1546,
+          "no_eligible_latin_letter": 278
+        },
+        "unmarked_comment_rate_all_rows": 0.06428809048569528,
+        "unmarked_comment_rate_eligible_rows": 0.06503996634413126,
+        "eligible_latin_comment_count": 23770,
+        "unmarked_latin_token_count": 75589,
+        "eligible_latin_token_count": 270582,
+        "unmarked_latin_token_rate": 0.2793570895329327,
+        "letter_token_count": 270674,
+        "letter_type_count": 9957,
+        "oov_token_count": 0,
+        "oov_type_count": 0,
+        "oov_token_rate": 0.0,
+        "oov_type_rate": 0.0,
+        "comments_with_oov": 0,
+        "within_split_duplicate_groups": 1456,
+        "within_split_duplicate_excess_rows": 1536
+      },
+      "test": {
+        "rows": 6680,
+        "empty_text_rows": 0,
+        "label_counts": {
+          "CLEAN": 5548,
+          "OFFENSIVE": 444,
+          "HATE": 688
+        },
+        "label_rates": {
+          "CLEAN": 0.8305389221556886,
+          "OFFENSIVE": 0.06646706586826347,
+          "HATE": 0.1029940119760479
+        },
+        "length_codepoints": {
+          "min": 1,
+          "mean": 47.82260479041916,
+          "median": 33.0,
+          "p95": 141,
+          "max": 1762
+        },
+        "length_letter_tokens": {
+          "min": 0,
+          "mean": 11.084281437125748,
+          "median": 8.0,
+          "p95": 32,
+          "max": 409
+        },
+        "accent_category_counts": {
+          "has_vietnamese_marked_character": 6114,
+          "latin_without_vietnamese_marked_character": 482,
+          "no_eligible_latin_letter": 84
+        },
+        "unmarked_comment_rate_all_rows": 0.0721556886227545,
+        "unmarked_comment_rate_eligible_rows": 0.07307459066100667,
+        "eligible_latin_comment_count": 6596,
+        "unmarked_latin_token_count": 19700,
+        "eligible_latin_token_count": 74032,
+        "unmarked_latin_token_rate": 0.266101145450616,
+        "letter_token_count": 74043,
+        "letter_type_count": 5522,
+        "oov_token_count": 1138,
+        "oov_type_count": 1030,
+        "oov_token_rate": 0.01536944748321921,
+        "oov_type_rate": 0.186526620789569,
+        "comments_with_oov": 892,
+        "within_split_duplicate_groups": 103,
+        "within_split_duplicate_excess_rows": 107
+      }
+    },
+    "overlap_diagnostic": {
+      "normalization": "NFC + lowercase + collapsed whitespace",
+      "shared_text_groups_train_test": 792,
+      "train_rows_in_shared_groups": 857,
+      "test_rows_in_shared_groups": 809,
+      "deduplication_applied": false
+    }
+  },
+  "data_manifest_sha256": "ee73f1b2ca582328dc97947d9b6311f6e4bacfca45e30bc006bbf9296d370dd4",
+  "params": {
+    "tokenization": "NFC + lowercase; maximal Unicode isalpha runs; no minimum frequency; names/URLs not specially removed",
+    "length_units": [
+      "Unicode code points after NFC",
+      "letter tokens"
+    ],
+    "p95_method": "nearest rank ceil(0.95*n)",
+    "oov_vocabulary_fit_split": "train_only",
+    "unmarked_definition": "Latin eligible surface without Vietnamese marked characters, not linguistic evasion annotation"
+  },
+  "versions": {
+    "python": "3.12.12",
+    "matplotlib": "3.10.8"
+  },
+  "code_sha256": {
+    "src/vitox/eda.py": "b153bf671e4f51ed8fddde977eb1e8e36947c9ce535447024453cbe6872e68f5"
+  },
+  "git_commit": "ed6414b91cda6fcdc64b7122db466c2af47938e9",
+  "working_tree_dirty": true,
+  "limitations": [
+    "C1 unavailable; no cross-dataset deduplication, no final split claim.",
+    "ViHOS is not available and is not represented by these plots.",
+    "Surface letter runs are not Vietnamese word segmentation; digits and punctuation delimit tokens.",
+    "Unmarked Latin includes valid unaccented Vietnamese and foreign words; it does not measure omitted accents.",
+    "Only descriptive test statistics are computed; no parameter or model selection."
+  ]
+}

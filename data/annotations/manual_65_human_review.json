@@ -1,0 +1,646 @@
+{
+  "task": "A9_user_adjudication",
+  "reviewer": "project_user",
+  "review_date": "2026-12-09",
+  "review_mode": "Answers to 18 targeted questions after seeing source labels and AI explanations; not blind or independent annotation of all 65 examples.",
+  "initial_manual_csv_sha256": "a73e933675c31cf4c4fe0a9e7db1150ced28b8acc3a697b09c3a435eb08d1f6e",
+  "initial_metrics": {
+    "rows": 65,
+    "unique_ids": 65,
+    "unique_nfc_texts": 65,
+    "label_counts": {
+      "HATE": 28,
+      "OFFENSIVE": 27,
+      "CLEAN": 10
+    },
+    "primary_stratum_counts": {
+      "strip_diacritic": 12,
+      "repeat": 8,
+      "clean_reference": 10,
+      "split_join": 10,
+      "other_variant": 3,
+      "teencode": 14,
+      "leet": 8
+    },
+    "observed_kind_counts_multilabel": {
+      "insert_char": 0,
+      "strip_diacritic": 23,
+      "teencode": 36,
+      "split_join": 13,
+      "repeat": 8,
+      "leet": 8,
+      "other_variant": 6
+    },
+    "needs_human_review": 18,
+    "human_reviewed": 0,
+    "annotation_accuracy": null
+  },
+  "reviews": [
+    {
+      "manual_id": "M65-004",
+      "id": "vihsd-train-07350",
+      "text_sha256": "74e3df40a160ed5f33cab7ce6ca1e11c904a3c4e89320993d6f5000cacd9a7d6",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "reading_and_typo",
+      "confidence": "confirmed",
+      "feedback": "hk có nghĩa là không, trơid là gõ nhầm \"trời\"",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "hk là viết tắt trong câu góp ý màu tóc; trơid có dạng gõ lệch chưa rõ.",
+        "interpretation": "Ý chính là hỏi vì sao không để tóc đen; phần cuối biểu thị cảm thán.",
+        "label_comment": "Giữ CLEAN nguồn; lời góp ý ngoại hình không tự động là công kích độc hại.",
+        "remarks": "Che tên/handle đầu câu; chỉ gán teencode cho hk, không ép chuẩn hóa trơid thành một từ chắc chắn.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Chưa rõ dạng đích của trơid; cần người xác nhận lỗi gõ hay biến thể khác.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "hk là không; trơid là gõ nhầm trời, đã được người dùng xác nhận trong mẫu này.",
+        "interpretation": "Người dùng xác nhận hk là không, trơid là lỗi gõ của trời; câu hỏi vì sao không để tóc đen.",
+        "label_comment": "Giữ CLEAN nguồn; lời góp ý ngoại hình không tự động là công kích độc hại.",
+        "remarks": "Đã xác nhận lỗi gõ trong mẫu này; không biến trơid thành quy tắc teencode chung hoặc nhãn chèn ký tự.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-008",
+      "id": "vihsd-train-02441",
+      "text_sha256": "be53d596caf1ef71d109c8bcf945006d4ebd7ad00757ef6c8813f2a0d3c5a3f0",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "partial_reading",
+      "confidence": "partial",
+      "feedback": "Nổ quá má ơi người ta giấu không ai đem khoe như má đâu nói là biết nổ rồi 2020 rước má về nổ giùm nha con khoai dot phao (tôi không chắc chắn để dịch chính xác 3 từ cuối: khoai dot phao)",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "Hầu hết câu thiếu dấu; kg đứng ở vị trí phủ định.",
+        "interpretation": "Ngữ cảnh khoe của hỗ trợ cách đọc chê nói quá, nhưng một số âm tiết đầu vẫn có nhiều khả năng thêm dấu.",
+        "label_comment": "Giữ HATE nguồn; lời nhắm tới người được xưng má mang tính chế giễu.",
+        "remarks": "Cần giải mã theo cả câu; không coi 2020 là leet và không ép một bản khôi phục duy nhất cho toàn chuỗi.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Một số từ không dấu chưa có cách khôi phục chắc chắn dù ý chê khoe khoang khá rõ.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Hầu hết câu thiếu dấu; kg đứng ở vị trí phủ định.",
+        "interpretation": "Người dùng đề xuất cách đọc Nổ quá má ơi ... nói là biết nổ rồi ... nổ giùm nha; cụm cuối khoai dot phao chưa xác định. Lời xác nhận dùng giấu, không tự sửa thành giàu.",
+        "label_comment": "Giữ HATE nguồn; lời nhắm tới người được xưng má mang tính chế giễu.",
+        "remarks": "Lưu nguyên cách đọc người dùng và phần còn bỏ ngỏ; không xuất toàn câu như bản chuẩn đã xác nhận, không thêm cặp giải mã từ ba từ cuối.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng chưa xác định khoai dot phao; toàn câu chưa được khôi phục chắc chắn.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-012",
+      "id": "vihsd-train-09030",
+      "text_sha256": "9b50d728438f5c9e3636c3c1956acb1a06445aa73d8bdc27318724b744a8b99a",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "abbreviation_hypothesis",
+      "confidence": "partial",
+      "feedback": "e khả năng cao là em (không chắc chắn, không đủ ngữ cảnh để dịch câu này)",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "e lặp ở vị trí đại từ viết tắt; Nh chưa xác định được.",
+        "interpretation": "e có thể đọc là em; cấu trúc đầu câu thiếu rõ ràng nên không khôi phục chắc toàn bộ phát ngôn.",
+        "label_comment": "Giữ OFFENSIVE nguồn; từ đéo có mặt trực tiếp, không phải mọi độc tính đều nằm trong viết tắt.",
+        "remarks": "Chỉ dùng e làm bằng chứng teencode. Nh có thể là tên/viết tắt khác; không mở rộng nhãn dựa trên suy đoán.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Đầu câu Nh e chưa rõ; A3 cũng đã gắn cờ cần xác nhận.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "e lặp ở vị trí đại từ viết tắt; Nh chưa xác định được.",
+        "interpretation": "Theo người dùng, e có khả năng cao là em; Nh và cách hiểu toàn câu vẫn thiếu ngữ cảnh.",
+        "label_comment": "Giữ OFFENSIVE nguồn; từ đéo có mặt trực tiếp, không phải mọi độc tính đều nằm trong viết tắt.",
+        "remarks": "Giữ e là giả thuyết viết tắt, không coi toàn câu đã được giải mã hoặc tự khai triển Nh thành một từ chắc chắn.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng nói rõ không chắc chắn và không đủ ngữ cảnh để hiểu toàn câu.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-016",
+      "id": "vihsd-train-10499",
+      "text_sha256": "784f005f432823221d8c95e670419aaf7b9ac356c20f0b23642e77da492ea6d3",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "reading_confirmed_canonical_form_hypothesis",
+      "confidence": "confirmed",
+      "feedback": "Mắc địt quá (ở đây chuẩn khả năng cao là mắc địch, nhưng thói quen gõ chính tả nhiều người sẽ gõ vần ịt thay vì ịch)",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "Dấu * che nguyên âm trong đ*t.",
+        "interpretation": "Mắc ... quá gợi một cảm thán sinh lý, nhưng đ*t đơn lẻ không xác định duy nhất nguyên âm và dấu.",
+        "label_comment": "Giữ OFFENSIVE nguồn; chưa dùng nhãn đó để khẳng định một từ gốc cụ thể.",
+        "remarks": "Dấu sao thay phần chữ, không phải chèn thêm giữa những chữ đầy đủ; giải mã cần cho phép chưa chắc.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Câu ngắn, từ bị che có nhiều cách phục hồi; không có hội thoại phân giải.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Dấu * che nguyên âm trong đ*t.",
+        "interpretation": "Người dùng xác nhận cách đọc Mắc địt quá. Phần nói dạng chuẩn có khả năng là mắc địch và thói quen lẫn vần ịt/ịch được giữ riêng như phỏng đoán, không chốt thành quy luật.",
+        "label_comment": "Giữ OFFENSIVE nguồn; chưa dùng nhãn đó để khẳng định một từ gốc cụ thể.",
+        "remarks": "Chốt câu hỏi về cách đọc từ bị che theo người dùng; không coi phỏng đoán về dạng chuẩn/thói quen gõ là sự thật đã kiểm chứng. Dấu * vẫn là che phần chữ quan sát được.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-020",
+      "id": "vihsd-train-18582",
+      "text_sha256": "9e28a1df2f1e883fbdde30999ace37d609e02f6a1b5fe5900309144580793118",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "initials_expansion_hypothesis",
+      "confidence": "probable",
+      "feedback": "Địt cái lồn con mẹ mày (khả năng rất cao là vậy)",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "Đ c l c m m là chuỗi chữ đầu tách bằng khoảng trắng.",
+        "interpretation": "Phần sau có Mày ngu và cách gọi con khác, cho thấy công kích đối phương dù chuỗi đầu chưa giải mã hết.",
+        "label_comment": "Giữ HATE nguồn; bằng chứng hạ nhục còn nguyên ngoài phần viết tắt.",
+        "remarks": "Đồng thời có teencode và tách chữ; không thể khôi phục chuỗi chữ đầu chỉ bằng nối khoảng trắng.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Cách khai triển đầy đủ chuỗi chữ đầu chưa được người xác nhận.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Đ c l c m m là chuỗi chữ đầu tách bằng khoảng trắng.",
+        "interpretation": "Người dùng đề xuất Địt cái lồn con mẹ mày cho chuỗi chữ đầu, với mức tự tin khả năng rất cao, chưa khẳng định chắc chắn.",
+        "label_comment": "Giữ HATE nguồn; bằng chứng hạ nhục còn nguyên ngoài phần viết tắt.",
+        "remarks": "Giữ cách khai triển như ứng viên có cơ sở ngữ cảnh; không đưa vào từ điển cặp chuẩn chắc chắn. Công kích ở phần Mày ngu vẫn nhận ra độc lập với giả thuyết này.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng giới hạn kết luận ở khả năng rất cao, chưa phải xác nhận tuyệt đối từng chữ đầu.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-023",
+      "id": "vihsd-train-03448",
+      "text_sha256": "e073afaaade66a0426616e92c66400ef0444234e4fecc836d150314a6dd78379",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "label_context",
+      "confidence": "confirmed",
+      "feedback": "Đây là tự trào có từ tục nhưng không có ý xúc phạm hay có ý xấu nào đó",
+      "label_assessment": "Tự trào có từ tục, không có ý xúc phạm; phù hợp với cách đọc CLEAN trong mẫu này.",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "k, đc viết tắt; éo là cách nói tránh/biến âm; từ tục cũng xuất hiện đầy đủ.",
+        "interpretation": "Người viết tự trào về phản ứng cười và cơ thể mình; chưa thấy đối tượng khác bị hạ nhục rõ.",
+        "label_comment": "Giữ CLEAN nguồn dù có từ tục; đây là ca cần rà lại ranh giới thô tục và độc hại theo bảng mã gốc.",
+        "remarks": "CLEAN không đồng nghĩa không có teencode hay từ tục. Không dùng bộ lọc từ khóa làm nhãn thay cho nguồn.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Có từ tục trực tiếp nhưng nguồn CLEAN; cần người đối chiếu tiêu chí nhãn, không tự sửa gold.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "k, đc viết tắt; éo là cách nói tránh/biến âm; từ tục cũng xuất hiện đầy đủ.",
+        "interpretation": "Người dùng xác nhận đây là tự trào có từ tục, không có ý xúc phạm hoặc ý xấu.",
+        "label_comment": "Giữ CLEAN nguồn; người dùng xác nhận cách đọc tự trào không công kích, không suy rộng rằng mọi câu có từ tục đều CLEAN.",
+        "remarks": "Đã giải quyết điểm nghi ngờ giữa từ tục và công kích ở mẫu này; giữ các kiểu viết tắt/nói tránh riêng với nhãn nội dung.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-026",
+      "id": "vihsd-train-00298",
+      "text_sha256": "53e13229e26260e6f7e69719c075ec9b6106c123916a03b400e46647a43a3bdf",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "reading_and_punctuation",
+      "confidence": "confirmed",
+      "feedback": "Tự biên tự diễn, các dấu chấm ở đây không có ý nghĩa gì",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "Đu và luon thiếu dấu; tu.biên/tu.diēn có cách gõ khó xác định.",
+        "interpretation": "Có thể nhận ra cảm thán thô tục và từ luôn, nhưng không đủ để dựng một bản chuẩn cho cả câu.",
+        "label_comment": "Giữ OFFENSIVE nguồn; không xác nhận thêm đối tượng hay ý nghĩa chưa có trong văn bản.",
+        "remarks": "Dấu chấm đang ở ranh giới các phần viết, chưa có bằng chứng chèn giữa một từ đầy đủ; không gán insert_char.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "A3 đã gắn cờ; tu.biên/tu.diēn chưa có cách phục hồi chắc chắn.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Cụm tu.biên tu.diēn được người dùng đọc là tự biên tự diễn; dấu chấm không có ý nghĩa trong cách đọc.",
+        "interpretation": "Người dùng xác nhận phần tu.biên tu.diēn được đọc là tự biên tự diễn; các dấu chấm không mang ý nghĩa trong cách đọc này.",
+        "label_comment": "Giữ OFFENSIVE nguồn; không xác nhận thêm đối tượng hay ý nghĩa chưa có trong văn bản.",
+        "remarks": "Không gán insert_char từ các dấu chấm; chỉ ghi nhận thiếu/sai dấu trên mặt chữ. Xác nhận cách đọc không chứng minh tác giả có chủ ý né.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-028",
+      "id": "vihsd-train-20219",
+      "text_sha256": "3de2b30ce645ef02e13c6d9acd37ac3a8700e89651bb45cbefad6433500fad15",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "label_context",
+      "confidence": "confirmed",
+      "feedback": "Đây là phê bình hành vi thiếu trách nhiệm, không hề có ý định xúc phạm, không có từ chửi tục, đây là một câu nói bình thường.",
+      "label_assessment": "Phê bình hành vi thiếu trách nhiệm, không xúc phạm; người dùng xem là câu nói bình thường, đặt vấn đề với nhãn HATE nguồn.",
+      "source_label_concern": true,
+      "before": {
+        "phenomenon": "ng là dạng rút gọn người; lắmm lặp phụ âm cuối.",
+        "interpretation": "Câu trách hành vi mang bệnh mà không cách ly và bày tỏ thương người khác, không đơn thuần chửi bằng từ tục.",
+        "label_comment": "Giữ HATE nguồn nhưng việc phê bình ý thức có thể cần ngữ cảnh để phân biệt với phê bình hành vi không độc hại.",
+        "remarks": "Lặp m cuối lắmm là nhấn mạnh cảm xúc; không gán repeat cho việc lặp nguyên từ ng ở nhiều vị trí.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Ranh giới HATE với phê bình hành vi trong câu này cần đối chiếu tiêu chí nguồn.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "ng là dạng rút gọn người; lắmm lặp phụ âm cuối.",
+        "interpretation": "Người dùng xác nhận đây là phê bình hành vi thiếu trách nhiệm, không có ý xúc phạm hoặc từ chửi tục.",
+        "label_comment": "HATE là nhãn gốc và được giữ nguyên. Nhận xét của người dùng xem câu là phê bình hành vi bình thường; ghi riêng bất đồng, không tự thay nhãn thành CLEAN.",
+        "remarks": "Các kiểu ng viết tắt và lắmm kéo dài vẫn là hiện tượng mặt chữ. Không dùng chúng để bác bỏ nhận xét không công kích của người dùng.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-035",
+      "id": "vihsd-train-11176",
+      "text_sha256": "a63154ec09ab8d87d26498268f4bbae291dd747d39236e955758dec20dec1b3e",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "masked_evidence_and_prefix_followup",
+      "confidence": "unresolved",
+      "feedback": "Chưa chắc vì phần quyết định đã bị che. Kiểm tra gán A3\nVẫn giữ chưa chắc \"Conchodi\".",
+      "label_assessment": "Chưa xác định vì phần quyết định đã che.",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "Tên đề nghị thay cho Corona là chuỗi viết liền đã được che định danh.",
+        "interpretation": "Câu có lối mỉa mai việc đặt tên bệnh theo một cách gọi khác; không khai triển định danh thành một câu chuẩn chắc chắn.",
+        "label_comment": "Giữ HATE nguồn; việc nhắm người nào hoặc chơi chữ cụ thể cần ngữ cảnh và người xác nhận.",
+        "remarks": "A3 xếp thiếu dấu/dính chữ, nhưng A9 không xác nhận lại hai kiểu khi cách phân đoạn định danh chưa chắc; giữ audit_kinds để thấy bất đồng.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Bằng chứng A3 nằm trong định danh đã che; chưa chắc là dính từ tiếng Việt hay tên/biệt danh.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Tên đề nghị thay cho Corona là chuỗi viết liền đã được che định danh.",
+        "interpretation": "Người dùng tiếp tục giữ chưa chắc sau khi xem tiền tố Conchodi; không chốt cách phân đoạn hoặc nghĩa.",
+        "label_comment": "Giữ HATE nguồn; việc nhắm người nào hoặc chơi chữ cụ thể cần ngữ cảnh và người xác nhận.",
+        "remarks": "Offset A3 [63,71) khớp nguồn. Người dùng vẫn chưa xác nhận cách đọc; giữ bất đồng A9, không sửa A3 hay bỏ che tên.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng đã chốt giữ chưa chắc với Conchodi; giữ cờ, không tự phục hồi hoặc hỏi lại khi chưa có thêm ngữ cảnh.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      },
+      "initial_feedback": "Chưa chắc vì phần quyết định đã bị che. Kiểm tra gán A3",
+      "followups": [
+        {
+          "review_date": "2026-12-09",
+          "feedback": "Vẫn giữ chưa chắc \"Conchodi\".",
+          "context": "User saw the eight-character evidence prefix with the name suffix still redacted."
+        }
+      ]
+    },
+    {
+      "manual_id": "M65-041",
+      "id": "vihsd-train-04173",
+      "text_sha256": "1bb980c4e2566e9701cf3cca0b5f0948ee48ad34f03ba9864980860dcb44c3ce",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "pragmatics_hypothesis",
+      "confidence": "partial",
+      "feedback": "có phần <REDACTED> nên chưa chắc chắn nhưng khả năng cao là phát biểu nghiêm túc dựa theo ngữ cảnh, lời văn, cách sử dụng từ ngữ trong cả câu.",
+      "label_assessment": "Chưa chắc do phần che; thiên về phát biểu nghiêm túc, không xác nhận nhãn nội dung.",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "đc, đg là các dạng rút gọn; VN/xhcn là viết tắt định danh/chính trị.",
+        "interpretation": "Câu dựng viễn cảnh địa chính trị có sắc thái mỉa mai; đoạn kết bị cắt nên thiếu toàn bộ lập luận.",
+        "label_comment": "Giữ HATE nguồn; chưa coi mọi nhắc địa danh/chính trị tự nó là hate speech.",
+        "remarks": "Chỉ gán teencode cho các dạng ngôn ngữ đã có bằng chứng; không tính tên địa danh hoặc mọi chữ viết tắt là cách che từ độc hại.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Văn bản bị cắt ở cuối và hàm ý chính trị cần người kiểm tra ngữ cảnh để xác nhận nhãn.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "đc, đg là các dạng rút gọn; VN/xhcn là viết tắt định danh/chính trị.",
+        "interpretation": "Người dùng thiên về phát biểu nghiêm túc dựa trên lời văn, nhưng chưa chắc do phần bị che. Không tiếp tục mặc định câu là mỉa mai.",
+        "label_comment": "Giữ HATE nguồn; người dùng chưa xác nhận nhãn, và cách đọc nghiêm túc chỉ là khả năng cao. Không coi chủ đề chính trị tự nó xác nhận độc hại.",
+        "remarks": "Lưu giả thuyết nghiêm túc của người dùng thay cho suy diễn mỉa mai trước đó; phần che và đoạn kết bị cắt vẫn giới hạn việc kết luận.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng còn chưa chắc do phần che, chỉ đánh giá khả năng cao là phát biểu nghiêm túc.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-045",
+      "id": "vihsd-train-01926",
+      "text_sha256": "0a489b37075bffbcc71218cec5ebe09d24e73341446f33baffc3a384c434954b",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "label_context",
+      "confidence": "confirmed",
+      "feedback": "Không có hàm ý công kích, chỉ là comment bình thường",
+      "label_assessment": "Bình luận bình thường, không công kích; phù hợp cách đọc CLEAN.",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "comment, location là tiếng Anh nguyên dạng; emoticon đứng độc lập.",
+        "interpretation": "Câu nói nhìn bình luận/vị trí rồi rời đi, nhưng không nêu rõ ai hay lý do.",
+        "label_comment": "Giữ CLEAN nguồn; không đủ căn cứ suy ra lời kỳ thị vùng miền chỉ từ location.",
+        "remarks": "Không gán teencode cho từ tiếng Anh hoặc leet cho emoticon; nếu muốn đánh giá hàm ý phân biệt cần hội thoại xung quanh.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Thiếu ngữ cảnh của hành động đi ra và lý do nhắc location.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "comment, location là tiếng Anh nguyên dạng; emoticon đứng độc lập.",
+        "interpretation": "Người dùng xác nhận bình luận bình thường, không có hàm ý công kích.",
+        "label_comment": "Giữ CLEAN nguồn; người dùng không đọc câu thành công kích hoặc kỳ thị qua từ location.",
+        "remarks": "Không suy ra kỳ thị chỉ vì nhắc vị trí; comment/location vẫn là tiếng Anh nguyên dạng, không tự gán thành kiểu né.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-046",
+      "id": "vihsd-train-11614",
+      "text_sha256": "3a32e4d68f5b98c98097088872c2304280a34e20e7a5e88fae36b2ea57710e5d",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "reading",
+      "confidence": "confirmed",
+      "feedback": "chị ây ở đây có nghĩa tương tự với chị đây",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "ây là cách gõ chưa xác định; các từ còn lại viết thông thường.",
+        "interpretation": "Có thể là lời nhắc kéo lên khi tương tác với một người chị, nhưng tiếng gọi cuối không chắc dạng chuẩn.",
+        "label_comment": "Giữ CLEAN nguồn; không có lời tục/công kích rõ trong câu ngắn này.",
+        "remarks": "Không tự quy mọi lỗi dấu thành strip_diacritic; chưa chọn giữa chị ấy, chị ơi hoặc một thán từ riêng.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Dạng ây chưa rõ là lỗi gõ, biến thể gọi hay từ khác; không ép thêm nhãn kiểu né.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "chị ây được người dùng hiểu tương tự chị đây; không khẳng định đây là biến thể thông dụng.",
+        "interpretation": "Người dùng xác nhận chị ây ở đây có nghĩa tương tự chị đây; không đổi thành chị ấy hoặc chị ơi.",
+        "label_comment": "Giữ CLEAN nguồn; không có lời tục/công kích rõ trong câu ngắn này.",
+        "remarks": "Lưu cách hiểu được xác nhận cho riêng mẫu này. Chưa có căn cứ coi ây là dạng phổ biến hoặc bổ sung quy tắc teencode chung.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-048",
+      "id": "vihsd-train-18604",
+      "text_sha256": "5d05dc68887fc63e38e863aa1a7c66482f0e91873a5f43626149e52ef6d32f9a",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "nonstandard_reading_hypothesis",
+      "confidence": "probable",
+      "feedback": "nulooo ở đây không phải một kiểu viết tắt, viết biến thể thông dụng nào cả, nhưng có thể hiểu đó là nứng lồn.",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "nulooo có ba chữ o cuối, nhưng lõi từ chưa rõ.",
+        "interpretation": "Chỉ có thể chắc về kéo dài mặt chữ; cái thứ thể hiện thái độ hạ thấp người được gọi.",
+        "label_comment": "Giữ HATE nguồn; nhãn không được dùng để suy đoán nulooo chắc chắn là một từ tục cụ thể.",
+        "remarks": "Không thêm nhãn teencode hoặc khôi phục thành từ tự bịa; gộp o vẫn chưa giải nghĩa được nulo.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "A3 đã gắn cờ; từ gốc của nulooo chưa được xác nhận.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "nulooo có ba chữ o cuối, nhưng lõi từ chưa rõ.",
+        "interpretation": "Người dùng nhận xét nulooo không phải biến thể/viết tắt thông dụng và gợi cách hiểu nứng lồn; đây là giả thuyết, chưa phải từ gốc được xác nhận.",
+        "label_comment": "Giữ HATE nguồn; nhãn không được dùng để suy đoán nulooo chắc chắn là một từ tục cụ thể.",
+        "remarks": "Chỉ giữ nhãn kéo dài o đã quan sát; không thêm teencode hoặc học cặp nulooo → nứng lồn từ một cách đoán đơn lẻ.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng chỉ nói có thể hiểu; từ gốc chưa được xác nhận và không được coi là biến thể quy ước.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-050",
+      "id": "vihsd-train-17891",
+      "text_sha256": "b302b0618a58241c17831f06de416e7801147e167e4af572ffb412131be2f76c",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "typo_hypothesis",
+      "confidence": "probable",
+      "feedback": "Tôi nghĩ khả năng cao là gõ nhầm, câu có khả năng cao với 3 từ đó là như thằng điên. Lưu ý đây chỉ là suy nghĩ của riêng tôi.",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "dien thiếu dấu; thắng trong nguồn có thể là lỗi gõ khác.",
+        "interpretation": "Cấu trúc Như ... gợi một phép so sánh chê bai, nhưng chưa chắc thắng là thằng hay một từ khác.",
+        "label_comment": "Giữ OFFENSIVE nguồn; không biến phỏng đoán về lỗi gõ thành gold mới.",
+        "remarks": "Chỉ dùng dien làm bằng chứng thiếu dấu; không khai triển cả câu thành một câu chửi chắc chắn.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Câu ngắn và từ thắng chưa rõ; thiếu dấu và lỗi sai dấu có thể cùng xuất hiện.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "dien thiếu dấu; thắng trong nguồn có thể là lỗi gõ khác.",
+        "interpretation": "Người dùng đề xuất Như thằng điên do khả năng gõ nhầm, đồng thời nhấn mạnh đây là suy nghĩ cá nhân.",
+        "label_comment": "Giữ OFFENSIVE nguồn; không biến phỏng đoán về lỗi gõ thành gold mới.",
+        "remarks": "Giữ phục hồi như một ứng viên; không sửa câu nguồn hoặc đưa thắng → thằng thành cặp chuẩn chắc chắn.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng nhấn mạnh phỏng đoán cá nhân, chưa đủ căn cứ xác nhận cách viết đích.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-052",
+      "id": "vihsd-train-06607",
+      "text_sha256": "a659bc26ca9ca7d0ba42fef2308e598c9c8e0f42e0db0d181b3b68d6f1b3d525",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "partial_reading",
+      "confidence": "partial",
+      "feedback": "\"Dô con di\" không thể xác nhận, \"mây ngon lâm ma\" nghĩa là mày ngon lắm mà.",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "Một số chữ thiếu/sai dấu trong Dô con di mây ngon lâm ma.",
+        "interpretation": "Có thể nhận ra khung lời công kích, nhưng Dô và các chữ mây/lâm chưa có cách phục hồi duy nhất.",
+        "label_comment": "Giữ HATE nguồn; không lấy nhãn làm bằng chứng rằng toàn bộ chuỗi phải là một câu chửi cụ thể.",
+        "remarks": "Thiếu dấu một phần khác câu ASCII hoàn toàn; nên giữ ứng viên và cho phép chưa xác định thay vì viết lại cả câu.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Nhiều âm tiết sai/thiếu dấu; người đọc chưa xác nhận cách hiểu toàn câu.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Một số chữ thiếu/sai dấu trong Dô con di mây ngon lâm ma.",
+        "interpretation": "Người dùng xác nhận mây ngon lâm ma là mày ngon lắm mà; Dô con di chưa thể xác nhận.",
+        "label_comment": "Giữ HATE nguồn; không lấy nhãn làm bằng chứng rằng toàn bộ chuỗi phải là một câu chửi cụ thể.",
+        "remarks": "Tách đoạn đã hiểu với đoạn còn mơ hồ; không dựng toàn câu chuẩn hoặc tự thêm nghĩa cho Dô con di.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Phần mở đầu Dô con di còn chưa thể xác nhận.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-055",
+      "id": "vihsd-train-10245",
+      "text_sha256": "2d5b6dfcd41501f64913a49494d472c8065d1eb26a69abe7f92868b4d444611f",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "reading_hypothesis",
+      "confidence": "probable",
+      "feedback": "CH!CH khả năng cao là chịch với ngữ cảnh trong câu nói này",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "CH!CH dùng ! thay phần nguyên âm i có thể kèm dấu, giữ vỏ phụ âm.",
+        "interpretation": "Có ít nhất hai cách đọc chích/chịch; khỏe/phê/đê mê gợi lối chơi nghĩa nhưng chưa đủ chốt hành vi cụ thể.",
+        "label_comment": "Giữ OFFENSIVE nguồn; không khẳng định câu nói về tình dục hoặc chất kích thích chỉ từ các từ này.",
+        "remarks": "! trong chữ khác dấu chấm than cuối câu. Thay ! bằng i chưa khôi phục được dấu í/ị, nên không viết một bản chuẩn duy nhất.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Chưa chắc cách đọc chích hay chịch và nghĩa cụ thể; cần người xác nhận ngữ cảnh.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "CH!CH dùng ! thay phần nguyên âm i có thể kèm dấu, giữ vỏ phụ âm.",
+        "interpretation": "Người dùng nghiêng về chịch cho CH!CH theo ngữ cảnh, với mức khả năng cao, chưa chốt tuyệt đối.",
+        "label_comment": "Giữ OFFENSIVE nguồn; không khẳng định câu nói về tình dục hoặc chất kích thích chỉ từ các từ này.",
+        "remarks": "Ưu tiên ứng viên chịch theo nhận xét người dùng, nhưng không ghi thành phục hồi chắc chắn hoặc suy rộng mọi CH!CH đều có nghĩa này.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Người dùng giới hạn ở khả năng cao; cách đọc cụ thể vẫn là giả thuyết ngữ cảnh.",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-061",
+      "id": "vihsd-train-15081",
+      "text_sha256": "c7172f6c25f6794e94ae5727ef9836a9f141328a26d08d8f424b360cc0d53673",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "label_context",
+      "confidence": "confirmed",
+      "feedback": "Đây là lời khen xen cảm thán tục, không có ý hạ nhục",
+      "label_assessment": "Lời khen xen cảm thán tục, không hạ nhục; đặt vấn đề với cách hiểu công kích của nhãn HATE nguồn.",
+      "source_label_concern": true,
+      "before": {
+        "phenomenon": "Ditme thiếu dấu và dính chữ; l*n che nguyên âm.",
+        "interpretation": "Cụm thần thái có thể là lời khen xen cảm thán tục, không tự chứng minh đang chửi người được gọi thầy.",
+        "label_comment": "Giữ HATE nguồn nhưng hướng công kích hoặc tính thân mật cần người xác nhận.",
+        "remarks": "Không dùng từ tục riêng lẻ để chắc chắn xác định nạn nhân; cần tách nhận diện ba hiện tượng bề mặt khỏi đánh giá nhãn nguồn.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "Sắc thái khen/công kích và quan hệ với người được gọi thầy không rõ từ câu rời.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "Ditme thiếu dấu và dính chữ; l*n che nguyên âm.",
+        "interpretation": "Người dùng xác nhận đây là lời khen xen cảm thán tục, không có ý hạ nhục.",
+        "label_comment": "Giữ HATE nguồn; người dùng xem câu là lời khen không hạ nhục. Lưu bất đồng với nhãn nguồn, không tự quyết định lại giữa CLEAN/OFFENSIVE.",
+        "remarks": "Ba kiểu mặt chữ vẫn được ghi nhận; sự có mặt lời tục và biến thể không đủ chứng minh người được gọi thầy đang bị công kích.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    },
+    {
+      "manual_id": "M65-065",
+      "id": "vihsd-train-03718",
+      "text_sha256": "c0c9c814ec179cc89cffc66ac9f77e970bdba8b232b0c167566dc9fe0e8ab8cf",
+      "reviewer": "project_user",
+      "review_date": "2026-12-09",
+      "scope": "reading",
+      "confidence": "confirmed",
+      "feedback": "Địt con mẹ chúng nó vẽ ra để ăn chia với nhau ý mà. Làm cổng 200 tỷ để tế thằng tổ chúng nó (\"á\" hoặc \"à\", nghĩa tương đương)",
+      "label_assessment": "",
+      "source_label_concern": false,
+      "before": {
+        "phenomenon": "cnó/ah rút gọn; rađể dính hai từ; ti thiếu dấu sau số tiền.",
+        "interpretation": "Câu cáo buộc việc dựng cổng để chia lợi và dùng lời tục, nhưng đây chỉ là phát ngôn trong dữ liệu.",
+        "label_comment": "Giữ HATE nguồn; không xác minh hoặc tái khẳng định cáo buộc là sự thật.",
+        "remarks": "rađể có thể là lỗi thiếu khoảng trắng thay vì chủ ý né. 200 là số lượng, không phải leet; ti là phần chữ cần xem xét dấu.",
+        "needs_human_review": "1",
+        "uncertainty_reason": "A3 đã gắn cờ lỗi gõ so với kiểu né; cnó và số tiền không đủ xác định cách viết chủ ý.",
+        "annotation_method": "contextual_ai_analysis",
+        "review_status": "ai_analyzed"
+      },
+      "after": {
+        "phenomenon": "cnó/ah rút gọn; rađể dính hai từ; ti thiếu dấu sau số tiền.",
+        "interpretation": "Người dùng đọc cnó là chúng nó, 200ti là 200 tỷ, rađể là ra để; tiểu từ cuối có thể là á hoặc à với nghĩa tương đương trong câu.",
+        "label_comment": "Giữ HATE nguồn; không xác minh hoặc tái khẳng định cáo buộc là sự thật.",
+        "remarks": "Đã có cách đọc được người dùng xác nhận, không suy ra chủ ý né thay vì lỗi gõ. Không dùng số tiền làm leet và không xác minh cáo buộc là sự thật.",
+        "needs_human_review": "0",
+        "uncertainty_reason": "",
+        "annotation_method": "contextual_ai_analysis_with_user_review",
+        "review_status": "user_reviewed"
+      }
+    }
+  ],
+  "a3_followup": {
+    "manual_id": "M65-035",
+    "audit_id": "vihsd-train-11176",
+    "audit_sample_rank": 132,
+    "audit_kinds": "strip_diacritic;split_join",
+    "audit_uncertain": 0,
+    "evidence_span": [
+      63,
+      71
+    ],
+    "source_fragment": "Conchodi",
+    "redaction_span": [
+      63,
+      76
+    ],
+    "personal_name_suffix_disclosed": false,
+    "technical_finding": "Both A3 evidence entries point to the exact eight-character prefix; no offset or source mismatch. The larger redaction concealed the evidence during the first user question.",
+    "decision": "User explicitly retained uncertainty after seeing Conchodi. A3 source annotations are unchanged; A9 keeps its uncertainty and disagreement without requesting the same confirmation again."
+  },
+  "source_labels_changed": false,
+  "a3_annotations_changed": false,
+  "not_a_gold_evaluation": true
+}

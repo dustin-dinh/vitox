@@ -1,4 +1,4 @@
-"""Kiểm tra bốn bản giả tuân thủ giao diện và offset Unicode chung."""
+"""Kiểm tra bộ nối ghép tuân thủ giao diện và offset Unicode chung."""
 
 import inspect
 import math
@@ -59,8 +59,12 @@ def test_perturb_contract(text: str, kind: str) -> None:
             source = unicodedata.normalize("NFD", text[index].replace("đ", "d"))
             source = source.replace("Đ", "D")
             assert character in source
-        else:
+        elif kind == "repeat":
             assert character == text[index]
+        elif kind in {"insert_char", "split_join"}:
+            assert character == text[index] or character in {" ", ".", "_"}
+        elif kind == "leet":
+            assert character == text[index] or character in {"*", "!"}
 
 
 @pytest.mark.parametrize("text", SAMPLE_TEXTS)

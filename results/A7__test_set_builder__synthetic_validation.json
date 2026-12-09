@@ -1,0 +1,40 @@
+{
+  "exp": "A7",
+  "model": "test_set_builder",
+  "condition": "synthetic_validation",
+  "dataset": "synthetic_fixtures",
+  "split": "synthetic",
+  "seed": 42,
+  "status": "builder_ready_waiting_for_C1",
+  "metrics": {
+    "pytest_passed_total": 264,
+    "a7_tests_passed": 40,
+    "synthetic_bundle_files_per_run": 14,
+    "synthetic_rows_per_verified_bundle": 28,
+    "real_test_rows_generated": 0,
+    "real_manifest_sha256": null
+  },
+  "params": {
+    "deterministic_hashes_checked": true,
+    "mixed_equals_selected_single_kind_checked": true,
+    "span_membership_oracle_checked": true,
+    "refuses_incomplete_C1": true,
+    "keeps_unchanged_rows": true,
+    "test_data_read": false
+  },
+  "code_sha256": {
+    "src/vitox/evasion/build_test_sets.py": "1100ecfbf3cef0975b2e53410cf5bf80dece60349c5877d3d39c3fa8ed71134d",
+    "src/vitox/evasion/span_mapping.py": "33a9845ede0edb6c885d07add0adb1816e749660336e6bdad2aa6db06daf3824",
+    "tests/test_a7.py": "b3feb3657ec341df593d1e8f8e5eedadc002b8d1c784b37b7bf348a86ba2afea"
+  },
+  "git_commit": "ed6414b91cda6fcdc64b7122db466c2af47938e9",
+  "working_tree_dirty": true,
+  "is_mock": false,
+  "created_at": "2026-12-08T22:43:04+07:00",
+  "notes": [
+    "Actual validation on synthetic fixtures, not a real ViHSD/ViHOS evaluation.",
+    "C1 is absent locally and on origin/main at 53ac21880e574c9f769823d21b489e9de87114a2; do not use A3 sample manifest as finalized splits.",
+    "No real A7 bundle is claimed; the user confirmed C1 data is unavailable and requested publishing current progress.",
+    "A5 code hashes remain unchanged; A6 adjudication is tracked separately."
+  ]
+}

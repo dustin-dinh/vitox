@@ -7,5 +7,11 @@
 *.txt text eol=lf
 *.csv text eol=lf
 *.json text eol=lf
+*.ipynb text eol=lf
+*.sha256 text eol=lf
+*.png binary
+.gitattributes text eol=lf
+# Preserve generated plot bytes for SHA-256 manifests.
+report/figures/*.svg binary
 .gitignore text eol=lf
 *.pdf binary

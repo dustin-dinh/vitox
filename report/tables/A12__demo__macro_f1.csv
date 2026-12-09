@@ -1,0 +1,8 @@
+cohort_id,exp,model,dataset,split,seed,kind,clean,evaded,defended,drop,gain,recovery,status,clean_file,evaded_file,defended_file
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,insert_char,0.8,,,,,,evaded:missing_record;defended:missing_record,X1__stub_classifier__clean.json,,
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,strip_diacritic,0.8,0.5,0.7,0.30000000000000004,0.19999999999999996,0.6666666666666664,complete,X1__stub_classifier__clean.json,X1__stub_classifier__evaded_strip_diacritic.json,X1__stub_classifier__evaded_strip_diacritic_decoded.json
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,teencode,0.8,,,,,,evaded:missing_record;defended:missing_record,X1__stub_classifier__clean.json,,
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,split_join,0.8,,,,,,evaded:missing_record;defended:missing_record,X1__stub_classifier__clean.json,,
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,repeat,0.8,,,,,,evaded:missing_record;defended:missing_record,X1__stub_classifier__clean.json,,
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,leet,0.8,,,,,,evaded:missing_record;defended:missing_record,X1__stub_classifier__clean.json,,
+62e99ef45fbe,X1,stub_classifier,vihsd,dev,42,mix,0.8,,,,,,evaded:missing_record;defended:missing_record,X1__stub_classifier__clean.json,,
