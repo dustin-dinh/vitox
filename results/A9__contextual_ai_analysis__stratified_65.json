@@ -1,0 +1,63 @@
+{
+  "exp": "A9",
+  "model": "contextual_ai_analysis_with_user_review",
+  "condition": "stratified_65",
+  "dataset": "vihsd",
+  "split": "train",
+  "seed": 42,
+  "is_mock": false,
+  "metrics": {
+    "rows": 65,
+    "unique_ids": 65,
+    "unique_nfc_texts": 65,
+    "label_counts": {
+      "HATE": 28,
+      "OFFENSIVE": 27,
+      "CLEAN": 10
+    },
+    "primary_stratum_counts": {
+      "strip_diacritic": 12,
+      "repeat": 8,
+      "clean_reference": 10,
+      "split_join": 10,
+      "other_variant": 3,
+      "teencode": 14,
+      "leet": 8
+    },
+    "observed_kind_counts_multilabel": {
+      "insert_char": 0,
+      "strip_diacritic": 23,
+      "teencode": 36,
+      "split_join": 13,
+      "repeat": 8,
+      "leet": 8,
+      "other_variant": 6
+    },
+    "needs_human_review": 9,
+    "human_reviewed": 18,
+    "ai_only": 47,
+    "human_review_confidence_counts": {
+      "confirmed": 9,
+      "partial": 4,
+      "probable": 4,
+      "unresolved": 1
+    },
+    "source_label_concern_count": 2,
+    "annotation_accuracy": null
+  },
+  "params": {
+    "human_gold": false,
+    "representative_prevalence_sample": false,
+    "human_reviewed_rows": 18,
+    "review_mode": "targeted_nonblind_adjudication",
+    "source_labels_changed": false
+  },
+  "git_commit": "ed6414b91cda6fcdc64b7122db466c2af47938e9",
+  "working_tree_dirty": true,
+  "data_manifest_sha256": "14a3c71707cf1f7a7a3a1bbdce4a9e7f0c37ac26e244df99ddbf616e095a736a",
+  "manual_csv_sha256": "1ee3009bf368666e873afb38226bf96ea0f947e77fa8375d29095f305c1a5044",
+  "code_sha256": {
+    "src/vitox/evasion/manual_analysis.py": "ebb0df78ad112803883ae9b565208c16d207fca40c71ec6fbe0c2c5353e2854c"
+  },
+  "human_review_log_sha256": "046567e203d5b7298220066f7f1b1f7b423003921affd5fd6febcc8a2849690a"
+}

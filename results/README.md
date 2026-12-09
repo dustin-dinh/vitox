@@ -15,3 +15,12 @@ Thời gian và các metric đều là ví dụ; không dùng làm số liệu b
 Script dựng bảng có thể đọc chúng ở chế độ demo; khi tổng hợp kết quả thực nghiệm,
 lọc bỏ bản ghi có `record.get("is_mock", False)` là `True`. Kết quả thật không được
 dùng mô hình `stub_classifier` hoặc nguồn dữ liệu giả.
+
+## Gom bảng/biểu đồ A12
+
+`python -m vitox.reporting --demo` chỉ đọc các JSON giả làm ví dụ;
+`python -m vitox.reporting` chỉ đọc kết quả thực nghiệm. Mặc định dùng macro-F1,
+hỗ trợ các F1 khác bằng `--metric`. Không gom JSON khảo sát/EDA/kiểm thử A* vào
+điểm mô hình, không sửa các file kết quả và không tự dựng điều kiện còn thiếu.
+Schema, quy tắc ghép theo cấu hình/seed/manifest và công thức:
+[report/GENERATE_RESULTS.md](../report/GENERATE_RESULTS.md).

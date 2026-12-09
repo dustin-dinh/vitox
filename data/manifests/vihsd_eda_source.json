@@ -1,0 +1,22 @@
+{
+  "dataset": "vihsd",
+  "scope": "ViHSD original splits; preliminary before C1 deduplication",
+  "c1_finalized": false,
+  "source_revision": "826ef5efdda8f397e8b76b1ac26e05edda20ded6",
+  "source_url": "https://raw.githubusercontent.com/sonlam1102/vihsd/826ef5efdda8f397e8b76b1ac26e05edda20ded6/data/vihsd.zip",
+  "archive_sha256": "1d823c4c86a8aede83555c64da4e1be24146967aac6b30cdaf8603d4910f328d",
+  "members": {
+    "train": {
+      "archive_member": "vihsd/train.csv",
+      "sha256": "516a4ac12bcfd64720a6de352b3c30d019377f90a5907eff80e91d0ae2526360",
+      "rows": 24048
+    },
+    "test": {
+      "archive_member": "vihsd/test.csv",
+      "sha256": "ba8ae9b62c40caebcbe8af9a09590296bca286e83e22dd639de31a62ed16f5a5",
+      "rows": 6680
+    }
+  },
+  "normalization": "NFC on read; original member hashes use unmodified bytes",
+  "split_policy": "Original author splits unchanged; no deduplication or repartitioning"
+}

@@ -1,0 +1,22 @@
+{
+  "task": "A8",
+  "scope": "ViHSD original splits; preliminary before C1 deduplication",
+  "files": {
+    "data/manifests/vihsd_eda_source.json": "ee73f1b2ca582328dc97947d9b6311f6e4bacfca45e30bc006bbf9296d370dd4",
+    "results/A8__eda__vihsd_original.json": "2e5bdf551c9a5fddf47c6723e2ab7f65e9c92413788131a3fed599dbacf93389",
+    "report/figures/A8__vihsd_original__labels.png": "def8ee71e8075c278fcc77484d090bbb099af538c3928dc436a5582cb751b365",
+    "report/figures/A8__vihsd_original__labels.svg": "07a86ac905412fba43a468a18ecbd34a794c42b29ae96966220041f2841df1b9",
+    "report/figures/A8__vihsd_original__lengths.png": "9a12cdf7a5b3dfc1f49b46eb4d68776b8877cb466286b39e21806c97769c90b8",
+    "report/figures/A8__vihsd_original__lengths.svg": "a3f63637cff9914d4be7acbfe11bf56d3ca2ebb4475b2306a8ec8b03c7426e06",
+    "report/figures/A8__vihsd_original__unmarked.png": "9c09d69e4f8d863e4232acfc6506cbd466935a08418d8ccf9c9c42e32de9ba90",
+    "report/figures/A8__vihsd_original__unmarked.svg": "2b8b8c3d2d3ef63a3161097addd11eaf47ddd68fad3ac4df934d902691887100",
+    "report/figures/A8__vihsd_original__oov.png": "36a327160a09cff214aef6779db57757d5254a20a84d666b6ac9b8fba4cdc9aa",
+    "report/figures/A8__vihsd_original__oov.svg": "fbf4f57569b6a57d3761345a61c9557decc37c14d418680917269aa421be3fed",
+    "report/tables/A8__vihsd_original__labels.csv": "fd9f0bf32802adfd88f793502a66ecd80fad9f16ba9950a0fd09a87db5b6692d",
+    "report/tables/A8__vihsd_original__metrics.csv": "cae96fb6f945cc8c9a7fc2378a99e205298533d7a6ff5f77a9863b9a5c8e0938",
+    "report/tables/A8__vihsd_original.md": "fc046778e85f4fd3f17b10306c6f90374cf4657c98bf2072aa433984cf23ddfb"
+  },
+  "code_sha256": {
+    "src/vitox/eda.py": "b153bf671e4f51ed8fddde977eb1e8e36947c9ce535447024453cbe6872e68f5"
+  }
+}
